@@ -32,47 +32,69 @@ PERIODS = np.exp(np.linspace(np.log(60), np.log(1200), 2500))
 YEAR_ALIAS = (330, 400)
 
 
-def _col(names, *alts):
-    low = {c.lower(): c for c in names}
-    for keys in alts:
-        for lc, c in low.items():
-            if all(k in lc for k in keys):
-                return c
-    return None
+# DR4 product epoch_astrometry (datamodel 25.3.1): one row per transit, ten-element arrays for SM + AF1-9.
+EA_COLS = dict(t="obs_time_tcb", tb="obs_time_bary_corr", psi="scan_pos_angle", f="parallax_factor_al",
+               w="centroid_pos_al", s="centroid_pos_error_al", ok="used_by_agis_al")
+
+
+def _arr(cell):
+    """'(1.0, 2.0, null)' -> list of strings, None for missing entries."""
+    return [None if x.strip() in ("", "null") else x.strip() for x in str(cell).strip().strip("()").split(",")]
+
+
+def load_ccd(path: Path):
+    """Per-CCD measurements used by AGIS. centroid_pos_error_al leaves out AGIS's source excess noise, which belongs
+    to the single-star model; the datamodel says to drop it when the source model changes, and we fit our own jitter."""
+    from astropy.table import Table
+    t = Table.read(path)
+    missing = [c for c in EA_COLS.values() if c not in t.colnames]
+    if missing:
+        sys.exit(f"stop: {path.name} lacks {missing}; got {t.colnames}")
+    out = {k: [] for k in ("t", "psi", "f", "w", "s", "id")}
+    lost = 0
+    for q, r in enumerate(t):
+        c = {k: _arr(r[v]) for k, v in EA_COLS.items() if k not in ("f", "tb")}
+        used = [x is not None and x.lower() == "true" for x in c["ok"]]
+        try:
+            f, tb = float(r[EA_COLS["f"]]), float(r[EA_COLS["tb"]])
+        except (TypeError, ValueError):
+            f = tb = float("nan")
+        if not (np.isfinite(f) and np.isfinite(tb)):       # no parallax factor: AGIS did not use the transit either
+            lost += any(used)
+            continue
+        for k, u in enumerate(used):
+            if u and c["w"][k] is not None and c["s"][k] is not None:
+                out["t"].append((int(c["t"][k]) + tb) / 8.64e13)      # ns since J2010.0 TCB -> days, barycentric
+                out["psi"].append(np.deg2rad(float(c["psi"][k])))
+                out["f"].append(f); out["w"].append(float(c["w"][k])); out["s"].append(float(c["s"][k]))
+                out["id"].append(q)
+    a = {k: np.array(v) for k, v in out.items()}
+    exc = float(t["agis_source_excess_noise"][0]) if "agis_source_excess_noise" in t.colnames else 0.0
+    return a, {"n_rows": len(t), "n_ccd": len(a["t"]), "agis_transits_lost": int(lost), "agis_excess_noise_mas": exc}
+
+
+def five_parameter_check(c, exc) -> dict:
+    """The single-star solution with AGIS's own weights. It must return gaia_source's parallax and proper motion
+    (J2017.5); if it does, units, signs, angles and times are mapped correctly. No orbit is involved."""
+    s = np.hypot(c["s"], exc)
+    M = ao.design(c["t"], c["psi"], c["f"], None, 2457936.875 - 2455197.5) / s[:, None]
+    cov = np.linalg.inv(M.T @ M)
+    b, e = cov @ (M.T @ (c["w"] / s)), np.sqrt(np.diag(cov))
+    return {k: [round(float(b[i]), 4), round(float(e[i]), 4)] for k, i in (("parallax", 2), ("pmra", 3), ("pmdec", 4))}
 
 
 def load(path: Path):
-    from astropy.table import Table
-    t = Table.read(path)
-    n = t.colnames
-    ct = _col(n, ("obs_time",), ("transit_time",), ("time",), ("epoch",))
-    cp = _col(n, ("scan", "angle"), ("scan_pos",), ("position_angle",), ("theta",), ("psi",))
-    cf = _col(n, ("parallax_factor",), ("plx_factor",), ("parallax", "fact"))
-    cw = _col(n, ("abscissa", "resid"), ("abscissa",), ("along_scan",), ("al_",))
-    ce = _col(n, ("abscissa", "err"), ("abscissa", "unc"), ("al", "err"))
-    cid = _col(n, ("transit_id",))
-    if not all([ct, cp, cf, cw, ce]):
-        sys.exit(f"stop: epoch-astrometry columns not recognised; got {n}. Map them in load() and rerun.")
-    a = {k: np.asarray(t[c], float) for k, c in dict(t=ct, psi=cp, f=cf, w=cw, s=ce).items()}
-    if np.nanmax(np.abs(a["psi"])) > 2 * np.pi + 0.1:
-        a["psi"] = np.deg2rad(a["psi"])
-    if np.nanmedian(np.abs(a["w"] - np.nanmedian(a["w"]))) > 1e3:
-        sys.exit("stop: abscissae look like absolute positions or the wrong unit (median |dw| > 1 arcsec)")
-    if a["t"].max() > 2.4e6:            # JD -> days
-        a["t"] = a["t"] - 2.4e6
-    ok = np.all([np.isfinite(v) for v in a.values()], axis=0) & (a["s"] > 0)
-    a = {k: v[ok] for k, v in a.items()}
-    if cid:                             # per-CCD rows: combine to one point per transit (weighted mean)
-        ids = np.asarray(t[cid])[ok]
-        out = {k: [] for k in a}
-        for u in np.unique(ids):
-            m = ids == u
-            wt = 1 / a["s"][m] ** 2
-            for k in ("t", "psi", "f", "w"):
-                out[k].append(np.sum(a[k][m] * wt) / wt.sum())
-            out["s"].append(1 / np.sqrt(wt.sum()))
-        a = {k: np.array(v) for k, v in out.items()}
-    return a, {"file": str(path.relative_to(ROOT)), "columns": dict(t=ct, psi=cp, f=cf, w=cw, s=ce, id=cid)}
+    c, meta = load_ccd(path)
+    meta["five_parameter_check"] = five_parameter_check(c, meta["agis_excess_noise_mas"])
+    out = {k: [] for k in ("t", "psi", "f", "w", "s")}
+    for u in np.unique(c["id"]):                           # one point per field-of-view transit (weighted mean)
+        m = c["id"] == u
+        wt = 1 / c["s"][m] ** 2
+        for k in ("t", "psi", "f", "w"):
+            out[k].append(np.sum(c[k][m] * wt) / wt.sum())
+        out["s"].append(1 / np.sqrt(wt.sum()))
+    return ({k: np.array(v) for k, v in out.items()},
+            {"file": str(path.relative_to(ROOT)).replace("\\", "/"), "columns": EA_COLS, **meta})
 
 
 def score(a) -> dict:

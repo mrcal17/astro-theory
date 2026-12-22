@@ -78,7 +78,28 @@ def test_cache_stores_answers_but_never_errors(tmp_path, monkeypatch):
     assert not (tmp_path / "ztf").exists()
 
 
-def test_sky_at_and_planisphere_for_a_fixed_site(monkeypatch):
+@pytest.fixture
+def synthetic_targets(monkeypatch, tmp_path):
+    """300 targets spread over the sky: data/rn/targets.csv is git-ignored, so tests must not need it."""
+    from celestrium.deck import model
+    rows = ["name,ra,dec,cls,porb_d,known_eruptions"]
+    for i in range(300):                               # Fibonacci sphere, two classes the planisphere draws
+        dec = math.degrees(math.asin(1 - 2 * (i + 0.5) / 300))
+        rows.append(f"S{i},{(i * 137.50776) % 360:.4f},{dec:.4f},{'nova' if i % 2 else 'symbiotic'},,")
+    p = tmp_path / "targets.csv"
+    p.write_text("\n".join(rows) + "\n", encoding="utf-8")
+    monkeypatch.setattr(model, "TARGETS", p)
+    return p
+
+
+def test_target_rows_fall_back_to_the_built_in_list_on_a_fresh_clone(monkeypatch, tmp_path):
+    from celestrium.deck import model
+    monkeypatch.setattr(model, "TARGETS", tmp_path / "absent.csv")
+    rows = model.target_rows()
+    assert "T CrB" in [r["name"] for r in rows] and all(isinstance(r["ra"], float) for r in rows)
+
+
+def test_sky_at_and_planisphere_for_a_fixed_site(monkeypatch, synthetic_targets):
     from datetime import datetime, timezone
     from celestrium.deck import model, sky
     from celestrium.deck.app import planisphere
@@ -91,7 +112,7 @@ def test_sky_at_and_planisphere_for_a_fixed_site(monkeypatch):
     assert len(rows) == 24
 
 
-def test_tonight_ranks_targets_for_a_fixed_site(monkeypatch):
+def test_tonight_ranks_targets_for_a_fixed_site(monkeypatch, synthetic_targets):
     from celestrium.deck import model, sky
     monkeypatch.setattr(sky, "site", lambda: sky.Site("test", 54.0, -2.8, 0.0))
     d = model.tonight(min_alt=30, limit=5)

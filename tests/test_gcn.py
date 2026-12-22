@@ -51,3 +51,15 @@ def test_lasair_item_flags_eruption_sized_brightening():
     assert it.score >= ACT and "V745 Sco" in it.title and "#61374.20" in it.link   # new detection -> new uid
     faint = score(lasair._item(dict(o, latest_psfFlux=2e4), "targets", "V745 Sco (nova)"))
     assert faint.score < ACT
+
+
+def test_builtin_novae_positions_match_the_programme_lists():
+    """A wrong fallback position hides a real alert: CI Aql and IM Nor were ~1 deg off until 2026-12-22."""
+    import json
+    from pathlib import Path
+    from celestrium import gcn
+    sky = json.loads((Path(__file__).resolve().parents[1] / "site/src/data/sky.json").read_text(encoding="utf-8"))
+    ref = {o["name"]: (o["ra"], o["dec"]) for o in sky["objects"]}
+    ref.update({"CI Aql": (283.01485, -1.47755), "IM Nor": (234.86033, -52.32167), "V2487 Oph": (262.99917, -19.23222)})
+    checked = [n for n, ra, dec in gcn._BUILTIN if n in ref and gcn._sep_deg(ra, dec, *ref[n]) * 3600 < 5]
+    assert set(checked) >= {"T CrB", "RS Oph", "V3890 Sgr", "V745 Sco", "CI Aql", "IM Nor", "V2487 Oph"}

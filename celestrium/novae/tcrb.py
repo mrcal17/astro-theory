@@ -203,6 +203,11 @@ def load_lsxps(directory: Path) -> Dict[str, Dict[str, np.ndarray]]:
 def load_gaia_epoch(path: Path) -> Dict[str, Dict[str, np.ndarray]]:
     from astropy.table import Table
     t = Table.read(path)
+    # DR4 renamed the G-band columns (g_transit_time -> g_obs_time, ...); times stay BJD(TCB) - 2455197.5
+    for new, old in (("g_obs_time", "g_transit_time"), ("g_mag", "g_transit_mag"), ("g_flux", "g_transit_flux"),
+                     ("g_flux_error", "g_transit_flux_error")):
+        if new in t.colnames and old not in t.colnames:
+            t.rename_column(new, old)
     out = {}
     for b, tcol, mcol, fcol, ecol in (("G", "g_transit_time", "g_transit_mag", "g_transit_flux", "g_transit_flux_error"),
                                       ("BP", "bp_obs_time", "bp_mag", "bp_flux", "bp_flux_error"),

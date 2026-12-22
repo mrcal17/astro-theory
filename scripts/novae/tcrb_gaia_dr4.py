@@ -40,33 +40,30 @@ P_PHOT = 227.6
 OUT = ROOT / "docs" / "results" / "tcrb_gaia_dr4.json"
 
 
-def _col(t: Table, *keys):
-    """First column whose name contains all keys (case-insensitive)."""
-    for c in t.colnames:
-        lc = c.lower()
-        if all(k in lc for k in keys):
-            return c
-    return None
+# DR4 product rvs_epoch_parameters_single (datamodel 25.18.2). Named, not guessed: a substring match on "time" picks
+# obs_time_bary_corr, the Roemer correction in nanoseconds, and would fit an orbit to it without complaint.
+RV_COLS = {"t": "obs_time_rv", "v": "radial_velocity", "e": "radial_velocity_error", "ok": "rv_validity_flag"}
 
 
 def rv_part(path: Path):
     t = Table.read(path)
-    ct, cv, ce = _col(t, "time"), _col(t, "radial_velocity"), _col(t, "radial_velocity", "error")
-    if ce == cv:
-        ce = next((c for c in t.colnames if "radial_velocity" in c.lower() and "err" in c.lower()), None)
-    if not (ct and cv and ce):
-        sys.exit(f"stop: RV columns not recognised in {path.name}: {t.colnames}")
-    tt = np.asarray(t[ct], float); vv = np.asarray(t[cv], float); ee = np.asarray(t[ce], float)
-    ok = np.isfinite(tt) & np.isfinite(vv) & np.isfinite(ee) & (ee > 0)
-    tt, vv, ee = tt[ok], vv[ok], ee[ok]
-    if tt.max() < 2.4e6:            # Gaia times are BJD - 2455197.5 (TCB)
+    missing = [c for c in RV_COLS.values() if c not in t.colnames]
+    if missing:
+        sys.exit(f"stop: {path.name} lacks {missing}; got {t.colnames}")
+    tt, vv, ee = (np.ma.filled(np.ma.asarray(t[RV_COLS[k]]).astype(float), np.nan) for k in ("t", "v", "e"))
+    valid = np.array([str(x).lower() == "true" for x in t[RV_COLS["ok"]]])
+    ok = valid & np.isfinite(tt) & np.isfinite(vv) & np.isfinite(ee) & (ee > 0)
+    n_all, (tt, vv, ee) = len(t), (tt[ok], vv[ok], ee[ok])
+    if tt.max() < 2.4e6:            # obs_time_rv is BJD(TCB) - 2455197.5; velocities are already barycentric
         tt = tt + 2455197.5
+    if not (2456800 < tt.min() and tt.max() < 2459000):
+        sys.exit(f"stop: RV times {tt.min():.1f}..{tt.max():.1f} fall outside the DR4 window (Jul 2014 - Jan 2020)")
     fit = orbit.circular_orbit(tt, vv, ee, P_FIX)
     scan = orbit.period_scan(tt, vv, ee, np.linspace(200.0, 260.0, 6001))
     # phase offset between RV conjunction and the photometric deeper minimum, modulo half a period
     d = ((fit["T_conj_giant"] - T_MIN_PHOT) / P_PHOT) % 0.5
     d = min(d, 0.5 - d)
-    fit.update({"p_scan_best": scan["p_best"], "mass_function": orbit.mass_function(P_FIX, fit["K"]),
+    fit.update({"file": path.name, "n_transits": n_all, "n_valid": int(ok.sum()), "p_scan_best": scan["p_best"], "mass_function": orbit.mass_function(P_FIX, fit["K"]),
                 "phase_offset_vs_phot_min_mod_half": float(d),
                 "checks": {"P1_K_within_3sigma_of_23.8": abs(fit["K"] - 23.8) < 3 * max(fit["K_err"], 1e-9),
                            "P2_phase_offset_lt_0.05": d < 0.05,
@@ -112,7 +109,7 @@ def main():
     a = ap.parse_args()
     d = ROOT / "data" / "gaia" / a.rel
     res = {"release": a.rel, "script": "scripts/novae/tcrb_gaia_dr4.py", "preregistered": "2026-11-27"}
-    rv = next(iter(sorted(d.glob("tcrb_*rv*.ecsv"))), None) if d.exists() else None
+    rv = next(iter(sorted(d.glob("tcrb_epoch_parameters_rvs_single.ecsv"))), None) if d.exists() else None
     ep = Path(a.epoch) if a.epoch else (d / "tcrb_epoch.ecsv")
     if rv:
         res["rv_orbit"] = rv_part(rv)

@@ -525,6 +525,23 @@ def table(names: List[str], parts=("resolve", "gaia"), workers: int = 6) -> Dict
     return {"view": "table", "n": len(rows), "columns": list(rows[0]) if rows else [], "rows": rows}
 
 
+def target_rows() -> List[Dict]:
+    """Programme targets with numeric ra/dec. The full list (data/rn/targets.csv) is git-ignored, so a fresh clone
+    falls back to the built-in Galactic recurrent novae, the same list the GCN and Lasair watchers fall back to."""
+    if not TARGETS.exists():
+        from ..gcn import _BUILTIN
+        return [{"name": n, "ra": ra, "dec": dec, "cls": "rn", "porb_d": "", "known_eruptions": ""}
+                for n, ra, dec in _BUILTIN]
+    out = []
+    with open(TARGETS, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            try:
+                out.append({**r, "ra": float(r["ra"]), "dec": float(r["dec"])})
+            except ValueError:
+                continue
+    return out
+
+
 def tonight(min_alt: float = 30.0, cls: Optional[str] = None, limit: int = 40) -> Dict:
     """Which programme targets are up in the dark tonight from the .env site: hours above min_alt while the Sun is
     below -18 deg, peak altitude, and Moon separation. Vectorised over all ~1,300 targets."""
@@ -536,14 +553,8 @@ def tonight(min_alt: float = 30.0, cls: Optional[str] = None, limit: int = 40) -
     s = sky.site()
     if s is None:
         return {"error": "no observing site (settings → site, or OBS_LAT/OBS_LON in .env)"}
-    rows = []
-    with open(TARGETS, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            try:
-                rows.append((r["name"], float(r["ra"]), float(r["dec"]), r["cls"], r.get("porb_d", ""),
-                             r.get("known_eruptions", "")))
-            except ValueError:
-                continue
+    rows = [(r["name"], r["ra"], r["dec"], r["cls"], r.get("porb_d", ""), r.get("known_eruptions", ""))
+            for r in target_rows()]
     if cls:
         rows = [r for r in rows if r[3] == cls]
     curve = sky.altitude_curve(0.0, 0.0, s, step_min=15)       # reuse its noon-to-morning grid and Sun
@@ -603,13 +614,9 @@ def sky_at(when: Optional[datetime] = None, min_alt: float = 0.0) -> Dict:
         az = np.arctan2(-np.sin(H) * np.cos(dec), np.cos(lat) * np.sin(dec) - np.sin(lat) * np.cos(dec) * np.cos(H))
         return np.degrees(alt), np.degrees(az) % 360
 
-    names, ra, dec, cls = [], [], [], []
-    with open(TARGETS, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            try:
-                ra.append(float(r["ra"])); dec.append(float(r["dec"])); names.append(r["name"]); cls.append(r["cls"])
-            except ValueError:
-                continue
+    rows = target_rows()
+    names, cls = [r["name"] for r in rows], [r["cls"] for r in rows]
+    ra, dec = [r["ra"] for r in rows], [r["dec"] for r in rows]
     alt, az = altaz(ra, dec)
     targets = [{"name": n, "cls": c, "alt": round(float(a), 2), "az": round(float(z), 2)}
                for n, c, a, z in zip(names, cls, alt, az) if a > min_alt]

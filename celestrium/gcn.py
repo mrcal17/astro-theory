@@ -44,11 +44,12 @@ TOPICS = [
     "gcn.classic.voevent.FERMI_GBM_FIN_POS",
 ]
 
-# Built-in fallback when data/rn/targets.csv (git-ignored) is absent: the Galactic recurrent novae (J2000 deg).
-_BUILTIN = [("T CrB", 239.8757, 25.9202), ("RS Oph", 267.5549, -6.7079), ("V3890 Sgr", 277.6767, -24.0190),
-            ("V745 Sco", 268.8415, -33.2499), ("V407 Cyg", 315.5420, 45.7759), ("U Sco", 245.6276, -17.8750),
-            ("T Pyx", 136.1729, -32.3792), ("CI Aql", 284.0560, -1.4752), ("V2487 Oph", 262.8483, -19.2333),
-            ("IM Nor", 236.3167, -52.3683)]
+# Built-in fallback when data/rn/targets.csv (git-ignored) is absent: the Galactic recurrent novae (J2000 deg, from
+# the AAVSO VSX API, read 2026-12-22). The earlier hand-typed list had CI Aql 1.04 deg and IM Nor 0.9 deg off.
+_BUILTIN = [("T CrB", 239.87567, 25.92017), ("RS Oph", 267.55487, -6.70794), ("V3890 Sgr", 277.68038, -24.01914),
+            ("V745 Sco", 268.84262, -33.24961), ("V407 Cyg", 315.54092, 45.77575), ("U Sco", 245.62825, -17.87867),
+            ("T Pyx", 136.17296, -32.37989), ("CI Aql", 283.01485, -1.47755), ("V2487 Oph", 262.99917, -19.23222),
+            ("IM Nor", 234.86033, -52.32167)]
 _targets_cache: Optional[List[Tuple[str, float, float]]] = None
 
 
