@@ -1,4 +1,4 @@
-"""Hermetic checks for the December 2026 scripts: H-alpha measurement, DR4 time offset, BAO distances."""
+"""Hermetic checks for the December 2026 scripts: H-alpha measurement, DR4 time offset, BAO distances, conformal gate."""
 import importlib.util
 from pathlib import Path
 
@@ -24,6 +24,15 @@ def test_halpha_finds_a_line_and_ignores_a_flat_continuum():
     assert abs(r) < 0.01 and abs(sn) < 1
     r, sn, cen = n.halpha(x, flat + 900 * np.exp(-0.5 * ((x - 15.76) / 1.0) ** 2), e)
     assert r > 2 and sn > 50 and abs(cen - 15.76) < 0.3
+
+
+def test_corrupted_gaia_windows_are_rejected():
+    n = _load("scripts/novae/dr4_unrecorded_novae.py")
+    x = np.arange(0, 60, 0.98)
+    y = 50 + 900 * np.exp(-0.5 * ((x - 15.76) / 1.0) ** 2)
+    assert not n.glitch(y)                                                        # a strong line is a spectrum
+    y[30:33] = 1e5
+    assert n.glitch(y)                                                            # three saturated samples are not
 
 
 def test_orbit_fit_returns_the_injected_phase_and_the_old_offset_bug_would_break_it():
@@ -52,3 +61,24 @@ def test_bao_distances_and_theta_star():
     assert abs(b.THETA_CAL - 1) < 0.005                                          # the fitting formula is good to 0.5 %
     assert b.r_drag(0.02237, 0.14237) == pytest.approx(147.09, abs=0.3)          # Planck 2018
     assert b.D_M(0.01, 0.7, 0.147, -1, 0) == pytest.approx(299792.458 * 0.01 / 70, rel=0.01)
+
+
+def test_the_calibrated_gate_is_p_above_lambda_not_the_set_formula():
+    """CLAUDE.md 3.A: calibration selects p >= lambda. With rare targets the set formula p >= 1 - lambda is far less pure."""
+    from celestrium.engines.astrojev import conformal_risk_control_calibrate
+
+    rng = np.random.default_rng(1)
+
+    def draw(n):
+        y = (rng.random(n) > 0.1).astype(int)
+        p = np.where(y == 0, rng.beta(6, 2, n), rng.beta(1, 5, n))
+        return np.column_stack([p, 1 - p]), y
+
+    gate, sets = [], []
+    for _ in range(40):
+        lam = conformal_risk_control_calibrate(*draw(300), alpha_risk=0.05)["lambda_hat"]
+        p, y = draw(5000)
+        for rule, out in ((p[:, 0] >= lam, gate), (p[:, 0] >= 1 - lam, sets)):
+            out.append((rule & (y != 0)).sum() / max(rule.sum(), 1))
+    assert np.mean(gate) < 0.08
+    assert np.mean(sets) > 0.4

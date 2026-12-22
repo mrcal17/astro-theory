@@ -178,8 +178,8 @@
    "test": "",
    "source": "Totani 2025 (arXiv:2507.07209); Abazajian+ 2026 (arXiv:2610.23713)",
    "project": "EXP-2026-06",
-   "status": "open",
-   "outcome": ""
+   "status": "done",
+   "outcome": "Checked 22 Dec 2026: the excess follows the Fermi bubbles, not dark matter (arXiv:2612.15648, 2610.10695), so D1 is parked. See programmes/particles.md."
   },
   {
    "group": "data releases",
@@ -733,6 +733,21 @@
    "test": "Super-remnant: Shara+ prediction passes if no fluorescent echo is detected.",
    "source": "2024ApJ...977L..48S",
    "project": "EXP-2026-Y",
+   "status": "open",
+   "outcome": ""
+  },
+  {
+   "group": "triggered (on eruption)",
+   "id": "t7-desi-next-bao",
+   "start": null,
+   "end": null,
+   "kind": "triggered",
+   "target": "DESI",
+   "title": "T7 prediction 4: the next DESI BAO release",
+   "check": "When DESI publishes new BAO distances, rerun scripts/theory/bao_cmb_mismatch.py on them with and without LRG2.",
+   "test": "LRG2 moves toward the LCDM curve set by the other bins, and w0wa from BAO + CMB falls below 2 sigma. Killed if w0wa strengthens with LRG2 left out.",
+   "source": "docs/programmes/theory.md (T7, fixed 22 Dec 2026)",
+   "project": "T7",
    "status": "open",
    "outcome": ""
   }

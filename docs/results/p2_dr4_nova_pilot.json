@@ -945,5 +945,256 @@
     15.76
    ]
   ]
+ },
+ "neowise_candidates": {
+  "rule": "H-alpha and O I 844.6 both at S/N > 10 in >= 2 transits; written after looking at the spectra (exploratory)",
+  "best_transit_columns": [
+   "year",
+   "Ha line/continuum",
+   "Ha S/N",
+   "OI line/continuum",
+   "OI S/N"
+  ],
+  "unnamed_in_paper": 22,
+  "with_dr4_source": 12,
+  "nova_like": 4,
+  "rows": [
+   {
+    "name": "WTP 15aafrqh",
+    "source_id": "5982550798063894656",
+    "sep_arcsec": 0.13,
+    "earlier_name": "",
+    "transits": 35,
+    "transits_with_both_lines": 10,
+    "first_last": [
+     2015.05,
+     2015.3
+    ],
+    "best_transit": [
+     2015.15,
+     6.04,
+     236.5,
+     1.05,
+     118.1
+    ],
+    "nova_like": true
+   },
+   {
+    "name": "WTP 15abhbmr",
+    "source_id": "4061642858392026112",
+    "sep_arcsec": 0.38,
+    "earlier_name": "",
+    "transits": 10,
+    "transits_with_both_lines": 6,
+    "first_last": [
+     2015.67,
+     2015.81
+    ],
+    "best_transit": [
+     2015.67,
+     5.56,
+     71.4,
+     2.79,
+     98.2
+    ],
+    "nova_like": true
+   },
+   {
+    "name": "WTP 15aalwlw",
+    "source_id": "4064156754278144128",
+    "sep_arcsec": 0.37,
+    "earlier_name": "V5933 Sgr = OGLE 2015-NOVA-2",
+    "transits": 23,
+    "transits_with_both_lines": 4,
+    "first_last": [
+     2015.15,
+     2015.29
+    ],
+    "best_transit": [
+     2015.15,
+     3.68,
+     80.6,
+     2.56,
+     147.1
+    ],
+    "nova_like": true
+   },
+   {
+    "name": "WTP 16aanwrx",
+    "source_id": "4285884028587335296",
+    "sep_arcsec": 0.06,
+    "earlier_name": "ATLAS16ctz",
+    "transits": 6,
+    "transits_with_both_lines": 3,
+    "first_last": [
+     2016.8,
+     2016.87
+    ],
+    "best_transit": [
+     2016.8,
+     2.85,
+     51.9,
+     2.38,
+     115.5
+    ],
+    "nova_like": true
+   },
+   {
+    "name": "WTP 17aacewn",
+    "source_id": "4069340195701154816",
+    "sep_arcsec": 0.08,
+    "earlier_name": "",
+    "transits": 4,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2016.7,
+     3.35,
+     7.0,
+     0.54,
+     8.2
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 17aaawvh",
+    "source_id": "5876612268630978944",
+    "sep_arcsec": 0.32,
+    "earlier_name": "Gaia16bpn",
+    "transits": 5,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2016.78,
+     1.9,
+     7.6,
+     0.71,
+     11.3
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 15aagkfe",
+    "source_id": "5935460329953275776",
+    "sep_arcsec": 0.23,
+    "earlier_name": "",
+    "transits": 9,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2015.05,
+     -1.17,
+     1.0,
+     -0.04,
+     -0.2
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 18aagupf",
+    "source_id": "4058179190637395584",
+    "sep_arcsec": 0.13,
+    "earlier_name": "",
+    "transits": 6,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2018.61,
+     12.54,
+     2.9,
+     0.35,
+     1.0
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 15aalqal",
+    "source_id": "4069026903570575488",
+    "sep_arcsec": 0.02,
+    "earlier_name": "",
+    "transits": 6,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2015.22,
+     -6.17,
+     0.9,
+     0.62,
+     3.0
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 16aafsab",
+    "source_id": "4253442113464707840",
+    "sep_arcsec": 0.62,
+    "earlier_name": "",
+    "transits": 35,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2017.75,
+     6.68,
+     2.6,
+     0.05,
+     0.4
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 18aaikmg",
+    "source_id": "4319132435590535680",
+    "sep_arcsec": 0.33,
+    "earlier_name": "",
+    "transits": 5,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2018.65,
+     -0.38,
+     0.1,
+     0.35,
+     2.0
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "WTP 17aaetmh",
+    "source_id": "2014905261780756224",
+    "sep_arcsec": 0.15,
+    "earlier_name": "",
+    "transits": 12,
+    "transits_with_both_lines": 0,
+    "first_last": null,
+    "best_transit": [
+     2017.36,
+     1.86,
+     2.6,
+     0.64,
+     3.4
+    ],
+    "nova_like": false
+   },
+   {
+    "name": "V919 Car",
+    "source_id": "5240511875294608896",
+    "sep_arcsec": null,
+    "earlier_name": "known nova, reference",
+    "transits": 28,
+    "transits_with_both_lines": 2,
+    "first_last": [
+     2014.65,
+     2014.65
+    ],
+    "best_transit": [
+     2014.65,
+     4.32,
+     152.8,
+     1.71,
+     100.0
+    ],
+    "nova_like": true
+   }
+  ]
  }
 }

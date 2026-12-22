@@ -36,19 +36,34 @@ calibrated "who's next" list across the Galaxy's symbiotic stars, tested backwar
 | Eruption date | 17 published windows, 7 lapsed by 22 Dec 2026 | Schaefer 23a,b; Schneider 24; Pei+26; Sello+26; Binder & Graun 26 (late Feb–late May 2027, most likely 5 Mar) | recurrence clock median 2028.1 (68%: 2027.1–2030.9) |
 | Super-remnant | ~30 pc nebula, optically thin | Shara+24 | eruption-day test in the calendar |
 
-## A missed nova, confirmed by accident (22 December 2026, exploratory)
+## Missed novae with a spectrum after all (22 December 2026, exploratory)
+
+![dr4_missed_novae](../figures/rn/dr4_missed_novae.png)
+
+Zuckerman+ 2023 (MNRAS 523, 3555; arXiv:2303.08795) searched NEOWISE's infrared images and found 22 nova candidates with no earlier name in their table. They wrote that confirming such events with spectra "remains highly unfeasible". Gaia had been taking low-resolution spectra all along, and they became public on 2 December. We checked all 22.
+
+- **Twelve have a DR4 source within 0.7″, and four of those show a nova's spectrum**: strong Hα and O I 844.6 nm together, as in the known nova V919 Car.
+
+| Candidate | Earlier name | Both lines seen | Hα / continuum at best |
+|---|---|---|---|
+| **WTP 15aafrqh** | none (VSX calls it an R CrB star) | Jan–Apr 2015, 10 transits | 6.0 |
+| **WTP 15abhbmr** | none (not in VSX) | Sep–Oct 2015, 6 transits | 5.6 |
+| WTP 15aalwlw | V5933 Sgr = OGLE 2015-NOVA-2 | Feb–Apr 2015, 4 transits | 3.7 |
+| WTP 16aanwrx | ATLAS16ctz | Oct–Nov 2016, 3 transits | 2.9 |
+
+- **The other eight are too faint to judge.** WTP 17aacewn and Gaia16bpn (WTP 17aaawvh) show hints of Hα at 7–8σ.
+- **This supports a nova; it does not prove one.** The rule was written after we had looked at the spectra, and we have not yet run it on young-star outbursts or dwarf novae. The spectra are too coarse for an ejecta speed or a nova class.
+- **The method is not ours.** Frostig+ 2026 (arXiv:2612.13832) used a DR4 spectrum the same way for the 2017 eruption of AT 2026lck. Testing a whole list of candidates is the new part, as far as we found. We found no published spectrum of the two unnamed ones; the telegrams on V5933 Sgr and ATLAS16ctz would not load.
 
 ![dr4_nova_candidate](../figures/rn/dr4_nova_candidate.png)
 
-**WTP 15aafrqh** (Norma, l = 330.0°, b = +2.5°, Gaia DR4 5982550798063894656) erupted around the end of 2014 and no optical survey reported it, as far as we can find. Zuckerman+ 2023 (MNRAS 523, 3555; arXiv:2303.08795) found it years later in NEOWISE images, as one of 22 nova candidates without an earlier name. They wrote that confirming such events with spectra "remains highly unfeasible". Gaia had already taken the spectra. They became public on 2 December.
+**WTP 15aafrqh in detail** (Norma, l = 330.0°, b = +2.5°, Gaia DR4 5982550798063894656).
 
-- **How we got here.** We searched DR4 for sources near the plane that faded smoothly by more than 6 magnitudes: 416 vary that much, 42 pass the cuts, 27 of those are catalogued novae, and this was the best of the rest. **We first took it for an unreported object.** VSX lists it only as an R Coronae Borealis star, and SIMBAD's main server was down. SIMBAD's South African mirror gave the earlier discovery within an hour.
-- **The spectrum is a nova's.** Hα is 0.2 times the continuum on 20 January 2015 and 6 times by late February, with O I 844.6 nm beside it. The known nova V919 Car looks almost the same. That rules out the R CrB label, since those stars have almost no hydrogen.
-- **The light curve fits.** G fell from 12.4 to 20.9 between 20 January 2015 and September 2017 and never brightened by more than 0.16 mag on the way. NEOWISE saw nothing in August 2014 (15 looks), then W1 = 8.3 in February 2015.
-- **What is new.** An optical spectrum, a 34-month optical light curve, and an eruption date narrowed from the six months between NEOWISE visits to between late August 2014 and 20 January 2015. The Sun was 30–60° from the field from October to January, which may be why it was missed.
-- **What is not settled.** SIMBAD lists no paper after the discovery, but we have not searched the literature properly. Gaia's low-resolution spectra cannot give an ejecta speed or a nova class.
+- **How we got here.** We searched DR4 for sources near the plane that faded smoothly by more than 6 magnitudes: 416 vary that much, 42 pass the cuts, 27 of those are catalogued novae, and this was the best of the rest. **We first took it for an unreported object**, because VSX does not know the 2023 paper and SIMBAD's main server was down. SIMBAD's South African mirror corrected us within an hour.
+- **The spectrum.** Hα is 0.2 times the continuum on 20 January 2015 and 6 times by late February. R CrB stars have almost no hydrogen, so VSX's label is wrong. DR4's own classifier already calls it a nova, at 64 % probability.
+- **The light curve.** G fell from 12.4 to 20.9 between 20 January 2015 and September 2017 and never brightened by more than 0.16 mag on the way. NEOWISE saw nothing in August 2014 (15 looks), then W1 = 8.3 in February 2015. That narrows the eruption to between late August 2014 and 20 January 2015. The Sun was 30–60° away from October to January, which may be why it was missed.
 
-Script: [`scripts/novae/dr4_unrecorded_novae.py`](../../scripts/novae/dr4_unrecorded_novae.py) (`search`, `vet`, `spectra`, `figure`); numbers: `docs/results/p2_dr4_nova_pilot.json`. None of the other 14 sources is a nova candidate in SIMBAD. Six have no VSX entry: two behave like dwarf novae, two are mismatched measurements of a neighbour, one may be a supernova, one is too sparse to call.
+Script: [`scripts/novae/dr4_unrecorded_novae.py`](../../scripts/novae/dr4_unrecorded_novae.py) (`search`, `vet`, `spectra`, `missed`, `figure`); numbers: `docs/results/p2_dr4_nova_pilot.json`. None of the other 14 sources from our blind search is a nova candidate in SIMBAD. Six have no VSX entry: two behave like dwarf novae, two are mismatched measurements of a neighbour, one may be a supernova, one is too sparse to call.
 
 ## Standing hypotheses and proposals (22 December 2026)
 
@@ -62,15 +77,16 @@ Script: [`scripts/novae/dr4_unrecorded_novae.py`](../../scripts/novae/dr4_unreco
 
 Three proposals, most promising first. **None has started.** Each needs its gates committed before the main run.
 
-### EXP-2026-09 · Spectra nobody asked for: confirming missed novae with Gaia (proposed)
+### EXP-2026-09 · Spectra nobody asked for: testing missed novae with Gaia (proposed)
 
-- **Question.** Infrared surveys have found dozens of eruptions near the Galactic plane that optical astronomers missed. Almost none has a spectrum, so nobody knows how many are novae and how many are young stars or X-ray binaries. That fraction feeds straight into the Galactic nova rate, now put at 48 (+3, −8) per year from NEOWISE (arXiv:2303.08795). How many did Gaia confirm without anyone noticing?
-- **Data, proven on one object.** DR4's epoch spectra (`EPOCH_SPECTRUM_XP`) show Hα in WTP 15aafrqh at 32 separate visits. Targets: the 21 other unnamed NEOWISE candidates, about 20 from VVV, and OGLE's unconfirmed ones.
-- **What is new.** Gaia's spectra were not public until 2 December. We found no paper that uses them on nova candidates, but the search covered only arXiv titles and the web.
-- **The main risk is dust.** Of the 22 unnamed NEOWISE candidates, only this one passes our own bright, > 6 mag search, against 17 of the 27 named novae. But 12 of the 22 have a DR4 source within 0.7″ (average G 17.7–20.5), so there is something to look at. In fields this crowded some of those will be chance neighbours.
-- **Gates.** (1) On named novae with DR4 epoch spectra in their first year, Hα must be found in ≥ 80 %. (2) On known young-star outbursts and dwarf novae, the same rule may call ≤ 10 % novae; Hα alone will not do, so the rule must also use O I and the decline. (3) **Stop if fewer than 5 unconfirmed candidates have a usable spectrum**, and publish the count.
+- **Question.** Infrared surveys have found dozens of eruptions near the Galactic plane that optical astronomers missed. Few have a spectrum, so nobody knows how many are novae and how many are young stars or X-ray binaries. That fraction feeds straight into the Galactic nova rate, now put at 48 (+3, −8) per year from NEOWISE (arXiv:2303.08795). What does Gaia say about each of them?
+- **Data, proven.** DR4's epoch spectra (`EPOCH_SPECTRUM_XP`, July 2014 to January 2020). [Pilot](#missed-novae-with-a-spectrum-after-all-22-december-2026-exploratory): 4 of the 12 NEOWISE candidates with a Gaia source show a nova's lines. New targets: the WISE Transients Project's public catalogue (arXiv:2611.38160, about 50 million alerts), about 20 candidates from VVV, and OGLE's unconfirmed ones.
+- **First step, the cheapest.** Cross-match every target with DR4's own variability classes. It gave the right answer for WTP 15aafrqh. ESA's server refused this query on 22 December.
+- **Who else is close.** SPHEREx does the same job in the infrared for eruptions after 2023 and has already found one missed nova (Karambelkar+, arXiv:2602.07129). Gaia covers 2014–2020, which SPHEREx cannot. Expect others to have the same idea.
+- **The main risk is dust.** Ten of the 22 have no Gaia source at all, and eight more are too faint for a verdict.
+- **Gates.** (1) On named novae with DR4 spectra in their first year and G < 17 at the time, both lines must be found in ≥ 80 %. (2) On known young-star outbursts, dwarf novae and Be stars, the same rule may call ≤ 10 % novae. All three can show Hα, and some show O I. (3) **Stop if fewer than 5 new targets, outside the pilot, have a usable spectrum**, and publish the count.
 - **Second stage, only if the first passes.** A blind search of DR4 for missed novae, with a completeness figure from fake eruptions injected into Gaia's real observing times. No rate is quoted until that is known to ± 15 %.
-- **Cost.** $0–2; one or two working sessions, mostly waiting for ESA's server.
+- **Cost.** $0–2; mostly waiting for ESA's server.
 
 ### EXP-2026-10 · How often do black holes erupt? A century of plates (proposed)
 
@@ -89,7 +105,7 @@ Three proposals, most promising first. **None has started.** Each needs its gate
 - **Cost.** Under $3.
 
 **Leads kept for later** (DR4 pilots exist, no gates yet). Both would share one plate pipeline:
-- *Eclipse depths over a century* in 628 DR4 triples fast enough to precess (five of eight pilot systems recovered on the plates). Watch for catalogued eclipse depths that are only model extrapolations.
+- *Eclipse depths over a century* in 628 DR4 triples fast enough to precess (five of seven pilot eclipses recovered on the plates). Watch for catalogued eclipse depths that are only model extrapolations.
 - *Giants eclipsed by hot companions* on year-long orbits (about 87 expected among 1,454 near-edge-on systems; one promising case in six tried).
 
 ## Rerun / next queue
@@ -109,13 +125,13 @@ Rules, scores and caveats are in one place: the [pre-registration note](../notes
 
 | Test | Result |
 |---|---|
-| **P1** velocity amplitude | 24.21 ± 0.09 km/s against 23.8 predicted. Refuted by the coded rule (fit error only); inside the ± 1.5 km/s band the note also gave |
+| **P1** velocity amplitude | 24.21 ± 0.09 km/s against 23.8 predicted. Refuted by the coded rule (fit error only); inside the ± 1.5 km/s band the note also gave. The verdict depends on the fit: Gaia's own model, with harmonics, gives 23.87 ± 0.09, which would pass |
 | **P2** conjunction date | held: 0.003 in phase |
 | **P3** period scan | 227.3 d, outside 227.46–227.61 d. Refuted as written; the window was narrower than DR4's own period error |
 | **P4** astrometric wobble | **held: 0.435 ± 0.033 mas**, p ≈ 10⁻³⁹ |
 
 - **The wobble is the orbit (exploratory).** Its phase agrees with the radial velocities, which the fit never saw, to 4.1° ± 5.5°. The same test on 14 ordinary DR4 binaries behaves as the errors predict. The inclination is 62° ± 6°, with no light-curve model involved.
-- **The masses are close, not closed.** The white dwarf is 1.37 (+0.10, −0.15) M☉ if the giant is 0.93 M☉, and 1.21–1.49 M☉ across giants of 0.70–1.12 M☉.
+- **The masses are close, not closed.** The white dwarf is 1.37 (+0.15, −0.10) M☉ if the giant is 0.93 M☉, and 1.21–1.49 M☉ across giants of 0.70–1.12 M☉.
 - **Photometry checks, never blind** (once labelled "P4" and "P5" here): the G-band half-period amplitude is 0.126 mag, and BP−RP grew bluer by 0.38 ± 0.04 mag/yr over 2015.0–2016.5. DR4's epoch-photometry errors are underestimated until ESA's published renormalisation is applied.
 
 ## EXP-2026-Z · Hidden recurrent novae in a century of Harvard plates (pre-registered 2026-10-14)

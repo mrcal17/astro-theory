@@ -12,7 +12,7 @@ calibrated inference machinery, and a set of research programmes run on real dat
 
 **Research programmes** (one page each in [`docs/programmes/`](./docs/programmes/); all five side by side, with state, next step and next date, in the board in [`docs/README.md`](./docs/README.md#programme-board): keep it current):
 - **P1 Cosmic dipole** ([`dipole.md`](./docs/programmes/dipole.md)): is the quasar dipole excess on the sky or in the catalogues? Next: templates and clustering in one fit (EXP-2026-07b); full Euclid DR1 mid-2027.
-- **P2 Accreting white dwarfs & recurrent novae** ([`novae.md`](./docs/programmes/novae.md)): T CrB status and its Gaia DR4 orbit, the symbiotic RN family, "who's next", missed novae confirmed by Gaia DR4 spectra (EXP-2026-09).
+- **P2 Accreting white dwarfs & recurrent novae** ([`novae.md`](./docs/programmes/novae.md)): T CrB status and its Gaia DR4 orbit, the symbiotic RN family, "who's next", missed novae tested with Gaia DR4 spectra (EXP-2026-09).
 - **P3 Calibrated triage engines** ([`transients.md`](./docs/programmes/transients.md)): evidential classifiers + conformal gating, being rebuilt on real labelled data (EXP-2026-11 tests whether vacuity is worth having).
 - **P4 Theory threads** ([`theory.md`](./docs/programmes/theory.md)): idea ledger; T7 (one BAO–CMB mismatch behind several puzzles) is closest to graduating.
 - **P5 Particles & the dark sector** ([`particles.md`](./docs/programmes/particles.md)): CERN open data (CMS 2012 dimuons done), LZ230616 on its public HEPData tables, a neutrino recipe for T CrB.
@@ -41,7 +41,7 @@ celestrium/                 the package
   cli.py hub.py dashboard.py config.py paths.py net.py watchlist.py modal_app.py   surfaces and shared infrastructure
 scripts/<programme>/        runnable experiments: dipole/ novae/ engines/ transients/ theory/ particles/ explore/ infra/
 docs/                       ledger.md, programmes/, results/, figures/, reference/, engineering/, manuscripts/, history/
-tests/                      hermetic test suite (`python -m pytest`; 345 fast tests, slow ones marked `slow`)
+tests/                      hermetic test suite (`python -m pytest`; 347 fast tests, slow ones marked `slow`)
 data/ checkpoints/ cache/   local only (git-ignored)
 Archive/                    shelved June 2026 dipole pipeline (G)
 site/                       public site (astro.subsurfaces.net): hub + object pages, generated from docs/ at build
@@ -64,7 +64,7 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
 - **Gating Policy**: High-cost follow-up (e.g. 8m GMOS spectroscopy `GEMINI_RAPID_TOO`) requires $p_{\rm target} \ge \hat{\lambda}_{\rm CRC}$ **AND** $u_{\rm epi} \le 0.35$ **AND** lower bound $p - 1.96\sigma \ge 0.40$.
 - **Reward Doubt**: Ambiguous or high-vacuity targets must route to low-cost robotic screening (`LCOGT_SCREENING_TOO`) to collapse uncertainty before spending scarce 8m aperture time.
 - **Two known weaknesses of this gate (found 2026-12-22, not yet fixed in code)**:
-  1. *One symbol, two rules.* The conformal set uses $p_k \ge 1 - \hat{\lambda}$ and the gate uses $p_{\rm target} \ge \hat{\lambda}$. They agree only at $\hat{\lambda} = 0.5$; at EXP-D's $\hat{\lambda} = 0.43$ the gate is the looser of the two, and the conformal guarantee does not cover it. In new code require $p_{\rm target} \ge \max(\hat{\lambda}, 1 - \hat{\lambda})$.
+  1. *One symbol, two rules.* All three calibration routines (`engines/astrojev.py`, `transients/multimessenger.py`, `transients/frb.py`) calibrate $p_{\rm target} \ge \hat{\lambda}$, so the gate is the calibrated rule. The set formula above, $p_k \ge 1 - \hat{\lambda}$, is not, and it is used in `multimessenger.py`, `stream.py` and `frb.py`. On synthetic scores with 10 % true targets the gate held average contamination to 5.2–5.6 % at a 5 % target; the set formula let through 54–56 %. Never use the set formula for purity. Even the gate only holds on average: 30–47 % of single calibrations ended above 5 %. (`tests/test_december_2026.py` reproduces the difference.)
   2. *The vacuity cut-off is not derived from anything.* The code and docs use 0.20, 0.25, 0.30, 0.35, 0.45, 0.50 and 0.58 in different places, and $K/S$ depends on the number of classes, so no single number can be right. EXP-2026-11 decides whether the cut stays. Do not add new hard-coded vacuity thresholds before it reports.
 
 ### B. Disentangled RLCD Optimization (TUM 2026 / Bani-Harouni et al.)
@@ -88,7 +88,7 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
 
 ### F. Hermetic Test Integrity
 - **Standard**: All tests in `tests/` must execute 100% hermetically without internet access. Data streamers, brokers (GraceDB, ALeRCE), and TAP clients must supply local synthetic/cached fallbacks.
-- Verify regularly: `python -m pytest` (345 fast tests pass as of 2026-12-22).
+- Verify regularly: `python -m pytest` (347 fast tests pass as of 2026-12-22).
 
 ### G. Windows PowerShell UTF-8 Encoding for Modal CLI
 - **Gotcha**: Windows PowerShell defaults to `cp1252` encoding, causing Modal CLI to crash with `'charmap' codec can't encode character '\u2713'` (checkmark) when rendering terminal status.

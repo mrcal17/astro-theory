@@ -10,7 +10,9 @@ took it for new: check a SIMBAD mirror (simbad.idia.ac.za) before calling anythi
            (DR4's own classifier also labels the lead source N; VSX lists it as an R CrB star, from DR3)
   vet      one source: DR4 epoch photometry, 2MASS and AllWISE before the event, NEOWISE through it, power-law decline
   spectra  Gaia's own epoch BP/RP spectra (EPOCH_SPECTRUM_XP) of the source and of a catalogued nova, V919 Car: H-alpha
-  figure   docs/figures/rn/dr4_nova_candidate.png
+  missed   the same test on every NEOWISE candidate of that paper with a DR4 source within 0.7" (12 of the 22 its table leaves
+           unnamed; at least three of those do have earlier names): H-alpha and O I 844.6 nm, each at S/N > 10 in >= 2 transits
+  figure   docs/figures/rn/dr4_nova_candidate.png, dr4_missed_novae.png
 
     python scripts/novae/dr4_unrecorded_novae.py search
     python scripts/novae/dr4_unrecorded_novae.py vet
@@ -36,6 +38,14 @@ OUT = ROOT / "docs" / "results" / "p2_dr4_nova_pilot.json"
 CAND = 5982550798063894656
 RA, DEC = 238.47354, -50.54041
 T0 = 2455197.5                              # DR4 epoch times are days since J2010.0
+# WTP name -> (DR4 source, separation ["], earlier name). gaia_source cone search, 2", 22 Dec 2026; nearest source kept.
+# No DR4 source within 2": WTP 19aaeqit, 15abdefp, 20aabiyl, 15aalgvq, 15aamkvl, 16aanhmb, 14acagae, 15aaqrit, 15abnwwk, 16aaoejo
+WTP = {"15aafrqh": (5982550798063894656, 0.13, ""), "15abhbmr": (4061642858392026112, 0.38, ""),
+       "15aalwlw": (4064156754278144128, 0.37, "V5933 Sgr = OGLE 2015-NOVA-2"), "16aanwrx": (4285884028587335296, 0.06, "ATLAS16ctz"),
+       "17aacewn": (4069340195701154816, 0.08, ""), "17aaawvh": (5876612268630978944, 0.32, "Gaia16bpn"),
+       "15aagkfe": (5935460329953275776, 0.23, ""), "18aagupf": (4058179190637395584, 0.13, ""),
+       "15aalqal": (4069026903570575488, 0.02, ""), "16aafsab": (4253442113464707840, 0.62, ""),
+       "18aaikmg": (4319132435590535680, 0.33, ""), "17aaetmh": (2014905261780756224, 0.15, "")}
 REF_NOVA = 5240511875294608896               # V919 Car, nova 2014 (OGLE-IV)
 # DR4 RP pseudo-wavelength -> wavelength [nm], sampled from the table shipped with GaiaXPy 3.0.0 (v198u)
 WL = np.arange(600, 1021, 20)
@@ -126,12 +136,13 @@ def rp_spectra(sid):
     """[(year, wavelength nm, flux, error)] from the epoch RP spectra, time-ordered."""
     f = D / f"{sid}_xp.ecsv"
     if not f.exists():
-        for k, tab in datalink("EPOCH_SPECTRUM_XP", [CAND, REF_NOVA]).items():
+        ids = [CAND, REF_NOVA] + [v[0] for v in WTP.values()]
+        for k, tab in datalink("EPOCH_SPECTRUM_XP", [i for i in ids if not (D / f"{i}_xp.ecsv").exists()]).items():
             tab.write(D / f"{k}_xp.ecsv", overwrite=True)
     t = Table.read(f)
 
     def arr(v):
-        return np.array([float(q) if q.strip() not in ("", "null", "NaN") else np.nan for q in str(v).strip("()[] ").split(",")])
+        return np.array([float(q) if q.strip() not in ("", "null", "NaN", "--") else np.nan for q in str(v).strip("()[] ").split(",")])
 
     out = []
     for i in np.argsort(num(t, "rp_obs_time")):
@@ -141,13 +152,49 @@ def rp_spectra(sid):
     return out
 
 
-def halpha(x, y, e):
-    """Line over continuum summed across pseudo-wavelength 13-19 (H-alpha is at 15.76), and its signal-to-noise."""
-    L, C = (x >= 13) & (x <= 19), ((x >= 9) & (x <= 12)) | ((x >= 20) & (x <= 23))
+def line(x, y, e, on, off):
+    """Line over continuum, its S/N and centroid. The continuum is a straight line through the two `off` windows."""
+    L, C = (x >= on[0]) & (x <= on[1]), ((x >= off[0]) & (x <= off[1])) | ((x >= off[2]) & (x <= off[3]))
     c = np.polyval(np.polyfit(x[C], y[C], 1), x[L])
     n = y[L] - c
     se = np.sqrt(np.nansum(e[L] ** 2) + (L.sum() * np.sqrt(np.nanmean(e[C] ** 2) / C.sum())) ** 2)
     return np.nansum(n) / np.nansum(c), np.nansum(n) / se, np.nansum(x[L] * np.clip(n, 0, None)) / np.nansum(np.clip(n, 0, None))
+
+
+def halpha(x, y, e):
+    """H-alpha: RP pseudo-wavelength 13-19 (rest 15.76)."""
+    return line(x, y, e, (13, 19), (9, 12, 20, 23))
+
+
+def oxygen(x, y, e):
+    """O I 844.6 nm: RP pseudo-wavelength 33.5-38 (rest 35.76). Late-type stars also bump here, so it only counts with H-alpha."""
+    return line(x, y, e, (33.5, 38), (28, 32, 39.5, 42))
+
+
+def glitch(y):
+    """Transits where four samples or fewer carry 80 % of the flux are corrupted windows, not spectra."""
+    q = np.sort(np.clip(np.nan_to_num(y), 0, None))[::-1]
+    return q[:4].sum() > 0.8 * q.sum()
+
+
+def missed():
+    rows = []
+    for name, (sid, sep, alias) in {**WTP, "V919 Car": (REF_NOVA, None, "known nova, reference")}.items():
+        sp = [q for q in rp_spectra(sid) if not glitch(q[2])]
+        good, best = [], None
+        for yr, _, y, e, x in sp:
+            h, o = halpha(x, y, e), oxygen(x, y, e)
+            if h[1] > 10 and o[1] > 10 and h[0] > 0 and o[0] > 0:
+                good.append(yr)
+            if best is None or h[1] > best[2]:
+                best = [round(yr, 2), round(float(h[0]), 2), round(float(h[1]), 1), round(float(o[0]), 2), round(float(o[1]), 1)]
+        rows.append({"name": name if " " in name else f"WTP {name}", "source_id": str(sid), "sep_arcsec": sep, "earlier_name": alias,
+                     "transits": len(sp), "transits_with_both_lines": len(good), "first_last": [round(good[0], 2), round(good[-1], 2)] if good else None,
+                     "best_transit": best, "nova_like": len(good) >= 2})
+        print(rows[-1])
+    save("neowise_candidates", {"rule": "H-alpha and O I 844.6 both at S/N > 10 in >= 2 transits; written after looking at the spectra (exploratory)",
+                                "best_transit_columns": ["year", "Ha line/continuum", "Ha S/N", "OI line/continuum", "OI S/N"],
+                                "unnamed_in_paper": 22, "with_dr4_source": len(WTP), "nova_like": sum(q["nova_like"] for q in rows[:-1]), "rows": rows})
 
 
 def spectra():
@@ -276,5 +323,38 @@ def figure():
     print(out.name)
 
 
+def figure_missed():
+    import matplotlib.pyplot as plt
+
+    d = json.loads(OUT.read_text())["neowise_candidates"]["rows"]
+    keep = [q for q in d if q["nova_like"]]
+    keep.sort(key=lambda q: q["name"] == "V919 Car")
+    fig, ax = plt.subplots(len(keep), 1, figsize=(7.4, 1.35 * len(keep) + 1), dpi=170, sharex=True)
+    for b, q in zip(ax, keep):
+        yr0 = q["best_transit"][0]
+        yr, w, y, *_ = min((r for r in rp_spectra(int(q["source_id"])) if not glitch(r[2])), key=lambda r: abs(r[0] - yr0))
+        k = (w > 610) & (w < 1000)
+        known = q["name"] == "V919 Car"
+        b.plot(w[k], y[k] / np.nanmax(y[k]), color="#666666" if known else "#257de0", lw=2)
+        for lam, nm in ((656.3, "Hα"), (844.6, "O I")):
+            b.axvline(lam, color="#d9d8d0", lw=1, zorder=0)
+            if b is ax[0]:
+                b.text(lam, 1.3, nm, ha="center", va="bottom", fontsize=8.5, color="#666666")
+        lab = q["name"] + (" (known nova)" if known else f" ({q['earlier_name']})" if q["earlier_name"] else "")
+        b.text(0.0, 1.0, f"{lab}, {yr:.2f}", transform=b.transAxes, ha="left", va="top", fontsize=8.5, color="#191919")
+        b.set_ylim(0, 1.28)
+        b.set_yticks([])
+        b.set_xlim(560, 1000)
+        for sd in ("top", "right", "left"):
+            b.spines[sd].set_visible(False)
+        b.spines["bottom"].set_color("#666666")
+        b.tick_params(colors="#666666")
+    ax[-1].set_xlabel("wavelength (nm)", color="#191919")
+    fig.suptitle("Missed eruptions with a nova's spectrum in Gaia DR4 (each scaled to its peak)", x=0.12, ha="left", fontsize=10.5, color="#191919", y=0.985)
+    out = ROOT / "docs" / "figures" / "rn" / "dr4_missed_novae.png"
+    fig.savefig(out, facecolor="white", bbox_inches="tight")
+    print(out.name)
+
+
 if __name__ == "__main__":
-    {"search": search, "vet": vet, "spectra": spectra, "figure": figure}[sys.argv[1]]()
+    {"search": search, "vet": vet, "spectra": spectra, "missed": missed, "figure": lambda: (figure(), figure_missed())}[sys.argv[1]]()
