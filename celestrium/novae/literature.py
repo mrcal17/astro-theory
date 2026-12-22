@@ -49,6 +49,8 @@ PREDICTIONS: List[Prediction] = [
     Prediction("Pei+ 2026 (accretion-deficit branch)", "2026MNRAS.550g1361P", 2026.54, None, 2029.4, 2032.0,
                "conditional lower limit 2029 May"),
     Prediction("Aydi+ 2026", "arXiv:2609.06201", 2026.68, 2026.1, 2014.1, 2038.1, "population T_rec = 80 +/- 12 yr"),
+    Prediction("Binder & Graun 2026", "2026RNAAS..10..306B", 2026.82, 2027.17, 2027.13, 2027.42,
+               "eruption timing pattern; most likely 5 Mar 2027"),
 ]
 
 

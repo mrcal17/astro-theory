@@ -5,7 +5,8 @@ astrometry for every P2 target in one go.
     python scripts/novae/gaia_release_pull.py --discover  # just list the new release's tables (do this first on DR4 day)
 
 For each target: cone search in <rel>.gaia_source (5", brightest match), keep the astrometry row, then one DataLink
-request per product for all targets together (DR4: 30-40 s per request, however many ids). Writes, under
+request per product for all targets together, the products side by side (DR4: from 40 s to several minutes each). Files
+already on disk are kept, so a rerun resumes an interrupted pull; --refresh fetches everything again. Writes, under
 data/gaia/<rel>/: <slug>_source.ecsv, <slug>_epoch.ecsv (photometry), <slug>_epoch_astrometry.ecsv,
 <slug>_epoch_parameters_rvs_single.ecsv, and manifest.json. Tables keep the archive's own column names;
 celestrium.novae.tcrb.load_gaia_epoch reads both the DR3 and the DR4 names. A product the archive does not hold for a
@@ -19,9 +20,11 @@ import json
 import re
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import requests
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,11 +85,22 @@ def datalink(kind: str, sids: list, rel: str) -> dict:
     return out
 
 
+def describe(man: dict, ids: dict, slug: str, src) -> None:
+    """Record a matched source. DR4 leaves parallax and RUWE null in gaia_source for ~3 million sources whose
+    astrometry comes from the binary pipeline (known issue, 2 Dec 2026), so null values are skipped, not read as 0."""
+    ids[slug] = int(src["source_id"][0])
+    man["targets"][slug] = {"source_id": ids[slug], **{
+        c: float(src[c][0]) for c in ("phot_g_mean_mag", "parallax", "parallax_error", "ruwe")
+        if not np.ma.is_masked(src[c][0])}}
+
+
 def main():
     import pyvo
+    from astropy.table import Table
     ap = argparse.ArgumentParser()
     ap.add_argument("--discover", action="store_true")
     ap.add_argument("--release")
+    ap.add_argument("--refresh", action="store_true", help="fetch files that are already on disk again")
     a = ap.parse_args()
     state = archive_state()
     if state == "busy":
@@ -106,6 +120,10 @@ def main():
     man = {"release": rel, "pulled": datetime.now(timezone.utc).isoformat(timespec="minutes"), "targets": {}}
     ids = {}
     for slug, (ra, dec) in TARGETS.items():
+        have = out / f"{slug}_source.ecsv"
+        if have.exists() and not a.refresh:
+            describe(man, ids, slug, Table.read(have))
+            continue
         q = (f"SELECT TOP 3 * FROM {rel}.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),"
              f"CIRCLE('ICRS',{ra},{dec},{5/3600})) ORDER BY phot_g_mean_mag")
         try:
@@ -114,22 +132,34 @@ def main():
             man["targets"][slug] = {"source_error": str(exc)[:200]}; print(slug, "query failed"); continue
         if not len(src):
             man["targets"][slug] = {"match": None}; print(slug, "no match"); continue
-        ids[slug] = int(src["source_id"][0])
-        src.write(out / f"{slug}_source.ecsv", overwrite=True)
-        man["targets"][slug] = {"source_id": ids[slug], **{
-            c: float(src[c][0]) for c in ("phot_g_mean_mag", "parallax", "parallax_error", "ruwe") if src[c][0]}}
-    for kind, suffix in PRODUCTS.items():
+        src.write(have, overwrite=True)
+        describe(man, ids, slug, src)
+
+    def product(kind):
+        """'' on success, else the reason. Files are written as soon as the product arrives, so a rerun resumes."""
+        suffix = PRODUCTS[kind]
+        want = {k: v for k, v in ids.items() if a.refresh or not (out / f"{k}_{suffix}.ecsv").exists()}
         try:
-            tabs = datalink(kind, list(ids.values()), rel)
+            tabs = datalink(kind, list(want.values()), rel) if want else {}
         except (requests.RequestException, ValueError, zipfile.BadZipFile) as exc:
-            man[f"{kind}_error"] = str(exc)[:300]; print(kind, "failed:", str(exc)[:200]); continue
-        for slug, sid in ids.items():
+            return str(exc)[:300]
+        for slug, sid in want.items():
             if sid in tabs:
                 tabs[sid].write(out / f"{slug}_{suffix}.ecsv", overwrite=True)
-            man["targets"][slug][f"n_{suffix}"] = len(tabs[sid]) if sid in tabs else 0
+        return ""
+
+    with ThreadPoolExecutor(len(PRODUCTS)) as ex:
+        errors = {k: e for k, e in zip(PRODUCTS, ex.map(product, PRODUCTS)) if e}
+    for kind, suffix in PRODUCTS.items():
+        for slug in ids:
+            f = out / f"{slug}_{suffix}.ecsv"
+            man["targets"][slug][f"n_{suffix}"] = len(Table.read(f)) if f.exists() else 0
+    man["errors"] = errors
     for slug, info in man["targets"].items():
         print(slug, info)
     (out / "manifest.json").write_text(json.dumps(man, indent=1))
+    if errors:
+        sys.exit(f"incomplete, rerun to resume: {errors}")
 
 
 if __name__ == "__main__":

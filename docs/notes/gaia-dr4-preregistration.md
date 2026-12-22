@@ -2,7 +2,7 @@
 
 **Date**: 2026-11-30
 **Programme**: P2 · accreting white dwarfs and recurrent novae
-**Verdict**: pre-registered; scored after the 2 December 2026 release
+**Verdict**: pre-registered on 30 November 2026; scored on 22 December: P2 and P4 held, P1 and P3 refuted as written (see the last section)
 
 Gaia DR4 publishes, for the first time, every epoch measurement from 66 months of the mission: individual radial velocities, epoch photometry and epoch XP spectra for every source. We fix two sets of predictions before the release so that the data can prove them wrong. This page is committed on 30 November 2026; the git history dates it. Changes made after the data arrive will be logged as amendments with reasons, never edited in place.
 
@@ -63,3 +63,36 @@ If P4 holds, the shape of the astrometric ellipse gives the inclination independ
 ## Scoring
 
 Each prediction will be marked held or refuted on this page, with the numbers, within a week of the release. Results enter the [ledger](../ledger.md) as EXP-2026-08 and under EXP-2026-Y.
+
+---
+
+## Scores, 22 December 2026 (added after the data; nothing above this line was changed except the verdict line)
+
+DR4 opened on 2 December. We scored it on 22 December, thirteen days later than the week we promised. The column mapping for DR4's files was committed before any verdict (commit 251399a); the rules are the ones fixed above. T CrB has 87 valid radial velocities and 202 astrometric transits, between October 2014 and January 2020.
+
+| | Prediction | Measured | Verdict |
+|---|---|---|---|
+| **P1** | K = 23.8 ± 1.5 km/s | 24.21 ± 0.09 km/s | **Refuted as coded**: 4.6σ using the fit error alone. The table above allows ±1.5 km/s, and by that reading it holds easily (0.27σ). We wrote two different rules and must own the stricter one. |
+| **P2** | RV and light-curve conjunctions agree to 0.05 in phase | 0.003 | **Held** |
+| **P3** | Free period scan peaks in 227.46–227.61 d | 227.3 d | **Refuted as written**, but the test was badly designed: DR4's own period uncertainty is comparable to the 0.15 d window (bootstrap over visits: ± 0.11 d; the Gaia team's own fit: ± 0.38 d). It says nothing about a changing period. |
+| **P4** | Photocentre orbit of 0.41–0.62 mas at the spectroscopic period | 0.435 ± 0.033 mas; F = 79, p ≈ 10⁻³⁹; free scan peaks at 225.9 d | **Held** |
+
+Results: `docs/results/tcrb_gaia_dr4.json`, `docs/results/tcrb_dr4_p4.json`.
+
+**Three corrections to this page.**
+1. *Name clash.* The scoring script and the programme page used "P4" and "P5" for two photometry checks (ellipsoidal amplitude, bluer in 2015–16). Those were never blind. P4 here always means the astrometric wobble.
+2. *"With K from P1 it gives the two masses" was wrong.* The wobble depends on the giant's orbit *and* on how much light the hot component adds. That leaves two equations and three unknowns, so one more input is needed.
+3. *EXP-2026-08 has not run.* Between the pre-registration and today the Gaia team published its own DR4 symbiotic catalogue (Merc+, arXiv:2612.03528: 468 sources, 75 never suggested before). The census as designed here would repeat it. It is re-scoped in the [programme page](../programmes/novae.md#standing-hypotheses-and-proposals-22-december-2026), and C1–C3, Q1 and Q2 stay unscored.
+
+### Exploratory: do the two orbits agree?
+
+This part was done after the scores and is not a pre-registered test. The astrometric fit never saw the radial velocities, but the velocities also fix *when* the giant is nearest to us. If the wobble is the orbit, the two must agree on that date.
+
+- **They agree.** The astrometric orbit is offset by 4.1° ± 5.5° (2.6 days out of 227.6). A wrong orbit would land this close about 5 % of the time. The result is stable when any one visit is dropped (2.4° to 7.3°), and when colour, brightness, acceleration or yearly terms are added.
+- **The same test on 14 ordinary binaries works.** We picked spectroscopic–astrometric binaries of similar period, brightness and wobble from DR4 in random order. Their offsets scatter as the errors say they should (rms 0.95σ, worst 2.3σ), and we recover their published wobble sizes. The controls also caught a bug: our first version subtracted the time zero point twice and showed a false 4σ mismatch.
+- **Inclination: 62° ± 6°** (± 4° from the fit, ± 4° more from resampling visits). This is independent of any light-curve model and agrees with Munari+ 2025 (61°).
+- **What it says about the masses.** K, the period and this inclination give a white dwarf of 1.37 (+0.10, −0.15) M☉ *if* the giant is 0.93 M☉. For giants of 0.70 and 1.12 M☉ it is 1.21 and 1.49 M☉. The last value is above the 1.44 M☉ limit, which mildly favours a giant lighter than about 1 M☉. The hot component then supplies 19 % ± 5 % of the G-band light.
+- **Why P1 failed.** The velocities show a second harmonic of 0.62 ± 0.11 km/s, which a circular orbit does not have. Tidal distortion of the giant can produce one. K itself is uncertain by about 0.15 km/s once transits minutes apart are not counted as independent.
+- **Which star is in front.** The deeper light minimum falls within 0.01 in phase of the moment the giant is *nearest* to us. That settles a question left open on 14 October: the published ephemeris has no half-orbit error. Our Roche model puts the deeper minimum on the wrong side, so it is missing light on the face the giant turns to the white dwarf.
+
+Code: [`scripts/novae/tcrb_dr4_orbit_joint.py`](../../scripts/novae/tcrb_dr4_orbit_joint.py), [`scripts/novae/tcrb_dr4_phase_controls.py`](../../scripts/novae/tcrb_dr4_phase_controls.py); numbers: `docs/results/tcrb_dr4_orbit_joint.json`, `docs/results/tcrb_dr4_phase_controls.json`. Caveats: the giant's surface convection moves its light centre by an amount we fit only as extra noise (0.15 mas per transit), and the hot component brightened and reddened during the mission, which we treat as constant.

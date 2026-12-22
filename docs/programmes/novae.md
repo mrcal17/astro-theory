@@ -2,7 +2,7 @@
 
 **Status**: active · **Lead objects**: T CrB, plus the symbiotic recurrent-nova family (RS Oph, V3890 Sgr, V745 Sco)
 **Code**: [`celestrium/novae/`](../../celestrium/novae/) · [`scripts/novae/`](../../scripts/novae/) · **Data**: `data/tcrb/`, `data/srn/<slug>/`
-**Ledger**: EXP-2026-Y, Z, 08 in [`../ledger.md`](../ledger.md) · **Pages**: https://astro.subsurfaces.net/tcrb/, https://astro.subsurfaces.net/v347nor/
+**Ledger**: EXP-2026-Y, Z, 08, 09, 10 in [`../ledger.md`](../ledger.md) · **Pages**: https://astro.subsurfaces.net/tcrb/, https://astro.subsurfaces.net/v347nor/
 **Dated tests**: `python -m celestrium calendar` (entries in [`celestrium/watchlist.py`](../../celestrium/watchlist.py))
 
 ## Question
@@ -27,35 +27,96 @@ calibrated "who's next" list across the Galaxy's symbiotic stars, tested backwar
 | Question | Literature position | Key references | This programme |
 | :--- | :--- | :--- | :--- |
 | White-dwarf mass | 1.29–1.37 M☉ | Stanishev+04; Hinkle+25; Munari+25; Baptista+26 | adopted 1.35 |
-| Inclination | 55–70°, method-dependent | Tatarnikova 13; Munari+25; Baptista+26 | i ≥ 59–76° (ellipsoidal, TiO-corrected) |
+| Inclination | 55–70°, method-dependent | Tatarnikova 13; Munari+25; Baptista+26 | **62° ± 6°** from Gaia DR4 astrometry (exploratory, 22 Dec 2026); i ≥ 59–76° (ellipsoidal, TiO-corrected) |
 | High-state driver | enhanced mass transfer through a large disk | Planquart+25; Schlindwein+25; Baptista+26 (vs Iłkiewicz+23) | inner-edge migration; Ṁ not identified |
 | UV vs X-ray | anticorrelated | Luna+18; Pei+25; Luna+26 | ρ = −0.49 over 366 same-day pairs (p not autocorrelation-corrected) |
 | 2023 dip = 1945 dip? | no | Merc+25 | confirmed (alignment falsified) |
 | Dust in the dips | disfavoured | Luna+26; Evans+19 | 30-day collapse too fast for a disk drain → state change |
 | ~6000 s periodicity | disputed | Luna+26 | not significant in TESS |
-| Eruption date | 15 published windows, 5 lapsed | Schaefer 23a,b; Schneider 24; Pei+26; Sello+26 | recurrence clock median 2028.1 (68%: 2027.1–2030.9) |
+| Eruption date | 17 published windows, 7 lapsed by 22 Dec 2026 | Schaefer 23a,b; Schneider 24; Pei+26; Sello+26; Binder & Graun 26 (late Feb–late May 2027, most likely 5 Mar) | recurrence clock median 2028.1 (68%: 2027.1–2030.9) |
 | Super-remnant | ~30 pc nebula, optically thin | Shara+24 | eruption-day test in the calendar |
+
+## A missed nova, confirmed by accident (22 December 2026, exploratory)
+
+![dr4_nova_candidate](../figures/rn/dr4_nova_candidate.png)
+
+**WTP 15aafrqh** (Norma, l = 330.0°, b = +2.5°, Gaia DR4 5982550798063894656) erupted around the end of 2014 and no optical survey reported it, as far as we can find. Zuckerman+ 2023 (MNRAS 523, 3555; arXiv:2303.08795) found it years later in NEOWISE images, as one of 22 nova candidates without an earlier name. They wrote that confirming such events with spectra "remains highly unfeasible". Gaia had already taken the spectra. They became public on 2 December.
+
+- **How we got here.** We searched DR4 for sources near the plane that faded smoothly by more than 6 magnitudes: 416 vary that much, 42 pass the cuts, 27 of those are catalogued novae, and this was the best of the rest. **We first took it for an unreported object.** VSX lists it only as an R Coronae Borealis star, and SIMBAD's main server was down. SIMBAD's South African mirror gave the earlier discovery within an hour.
+- **The spectrum is a nova's.** Hα is 0.2 times the continuum on 20 January 2015 and 6 times by late February, with O I 844.6 nm beside it. The known nova V919 Car looks almost the same. That rules out the R CrB label, since those stars have almost no hydrogen.
+- **The light curve fits.** G fell from 12.4 to 20.9 between 20 January 2015 and September 2017 and never brightened by more than 0.16 mag on the way. NEOWISE saw nothing in August 2014 (15 looks), then W1 = 8.3 in February 2015.
+- **What is new.** An optical spectrum, a 34-month optical light curve, and an eruption date narrowed from the six months between NEOWISE visits to between late August 2014 and 20 January 2015. The Sun was 30–60° from the field from October to January, which may be why it was missed.
+- **What is not settled.** SIMBAD lists no paper after the discovery, but we have not searched the literature properly. Gaia's low-resolution spectra cannot give an ejecta speed or a nova class.
+
+Script: [`scripts/novae/dr4_unrecorded_novae.py`](../../scripts/novae/dr4_unrecorded_novae.py) (`search`, `vet`, `spectra`, `figure`); numbers: `docs/results/p2_dr4_nova_pilot.json`. None of the other 14 sources is a nova candidate in SIMBAD. Six have no VSX entry: two behave like dwarf novae, two are mismatched measurements of a neighbour, one may be a supernova, one is too sparse to call.
+
+## Standing hypotheses and proposals (22 December 2026)
+
+| | Hypothesis | Now | What would refute it |
+|---|---|---|---|
+| **N1** | T CrB's white dwarf is above 1.2 M☉ | supported: DR4 inclination 62° ± 6° | An independent giant mass below about 0.7 M☉, or an inclination above 70° |
+| **N2** | The September 2026 UV collapse was a change of state in the inner disk, not a cut in supply | supported, but Swift ended 23 Oct 2026, so no UV follow-up | An eruption within weeks of the next collapse, or a collapse locked to orbital phase |
+| **N3** | T CrB erupts by the end of 2030 | open; recurrence clock median 2028.1 | No eruption by 2030.9 leaves the 68 % window; seven published windows have already lapsed |
+| **N4** | Machine catalogues miss the T CrB type: quiet accretors with weak emission lines | supported: the Gaia team's DR4 classifier gives T CrB a 0.3 % symbiotic probability, and SU Lyn 0.07 % (arXiv:2612.03528) | An independent low-accretion sample that the classifier recovers at > 50 % |
+| **N5** | Most missing Galactic novae are hidden by dust, not overlooked | supported: NEOWISE's missed candidates cluster in the most obscured regions (arXiv:2303.08795), and only 1 of 22 shows up in our bright DR4 search | EXP-2026-09 finds that at least a third of them were brighter than G = 14 |
+
+Three proposals, most promising first. **None has started.** Each needs its gates committed before the main run.
+
+### EXP-2026-09 · Spectra nobody asked for: confirming missed novae with Gaia (proposed)
+
+- **Question.** Infrared surveys have found dozens of eruptions near the Galactic plane that optical astronomers missed. Almost none has a spectrum, so nobody knows how many are novae and how many are young stars or X-ray binaries. That fraction feeds straight into the Galactic nova rate, now put at 48 (+3, −8) per year from NEOWISE (arXiv:2303.08795). How many did Gaia confirm without anyone noticing?
+- **Data, proven on one object.** DR4's epoch spectra (`EPOCH_SPECTRUM_XP`) show Hα in WTP 15aafrqh at 32 separate visits. Targets: the 21 other unnamed NEOWISE candidates, about 20 from VVV, and OGLE's unconfirmed ones.
+- **What is new.** Gaia's spectra were not public until 2 December. We found no paper that uses them on nova candidates, but the search covered only arXiv titles and the web.
+- **The main risk is dust.** Of the 22 unnamed NEOWISE candidates, only this one passes our own bright, > 6 mag search, against 17 of the 27 named novae. But 12 of the 22 have a DR4 source within 0.7″ (average G 17.7–20.5), so there is something to look at. In fields this crowded some of those will be chance neighbours.
+- **Gates.** (1) On named novae with DR4 epoch spectra in their first year, Hα must be found in ≥ 80 %. (2) On known young-star outbursts and dwarf novae, the same rule may call ≤ 10 % novae; Hα alone will not do, so the rule must also use O I and the decline. (3) **Stop if fewer than 5 unconfirmed candidates have a usable spectrum**, and publish the count.
+- **Second stage, only if the first passes.** A blind search of DR4 for missed novae, with a completeness figure from fake eruptions injected into Gaia's real observing times. No rate is quoted until that is known to ± 15 %.
+- **Cost.** $0–2; one or two working sessions, mostly waiting for ESA's server.
+
+### EXP-2026-10 · How often do black holes erupt? A century of plates (proposed)
+
+- **Question.** Black-hole X-ray transients flare every few decades, but X-ray satellites have watched for only 60 years. How long do they really wait?
+- **Data, proven.** Harvard's plates cover five well-known systems with 891–2,467 deep-enough exposures each, a 40–69 % chance of catching a 150-day outburst twice, and about 276 effective years in total. That predicts 5.5 outbursts if they recur every 50 years, and 0.9 if every 300. The outburst brightness and duration used here are from memory and must be checked first.
+- **What is new.** Single systems have been done: V-band outbursts of KV UMa in 1927 (Šimon 2020, PASA 37, e003), and earlier ones of MAXI J1820+070 (ATel 13066, seen only in search results). We found no sample with measured completeness.
+- **Gates.** (1) The EXP-Z detector must find KV UMa's 1927 outburst blind. (2) At least 8 systems with ≥ 40 effective years each, or stop. (3) Known outbursts are counted separately from blind ones. (4) Zero new events is a result: a lower limit on the waiting time.
+- **Cost.** $0–1; reuses the EXP-Z pipeline.
+
+### EXP-2026-08 · Symbiotic census, re-scoped (was: T CrB analogues in DR4)
+
+- **Why it changed.** The Gaia team published its own DR4 census on 2 December (Merc+, arXiv:2612.03528): 468 sources, 75 of them never suggested before. Repeating it adds nothing. But their classifier misses T CrB itself, so the T CrB type is where the gap is.
+- **New question.** Can near-UV excess, X-rays and DR4 orbits find giants with quiet, massive accretors that emission-line searches miss?
+- **Data.** GALEX, eRASS1 and DR4 orbits; the labels are the 44 low-accretion systems from GALAH (Munari+, arXiv:2611.05200) plus T CrB and SU Lyn. Hα is no use for these systems: Munari+ find it undetectable in Gaia's low-resolution spectra.
+- **Gates.** T CrB and SU Lyn both in the top 1 % of a matched giant sample, and at least half of the held-out GALAH systems; **stop below 30 %**. C2 (no dependence on Galactic latitude) and C3 (shuffled labels) carry over. The original C1, Q1 and Q2 stay unscored, because the experiment they belonged to was never run.
+- **Cost.** Under $3.
+
+**Leads kept for later** (DR4 pilots exist, no gates yet). Both would share one plate pipeline:
+- *Eclipse depths over a century* in 628 DR4 triples fast enough to precess (five of eight pilot systems recovered on the plates). Watch for catalogued eclipse depths that are only model extrapolations.
+- *Giants eclipsed by hot companions* on year-long orbits (about 87 expected among 1,454 near-edge-on systems; one promising case in six tried).
 
 ## Rerun / next queue
 
+0. **Proposals waiting for a decision**: EXP-2026-09, 10 and 08, [below](#standing-hypotheses-and-proposals-22-december-2026).
 1. ~~**UV-recovery test**~~ (pre-registered, 5–30 Nov 2026): **lapsed, untestable**. Swift ended 23 Oct 2026 and the last T CrB pointing was 1 Oct. Orbit-locked obscuration vs state change is still open and needs a non-Swift UV/X proxy decided *before* the next dip. Meanwhile the optical rose 0.43 mag in V from the deeper ellipsoidal minimum (5 Sep) to the quadrature maximum (1 Nov), against 0.34–0.40 predicted by our ephemeris. So it is consistent with pure geometry. The follow-on is pre-registered as calendar `tcrb-ellipsoidal-dec2026`: a fade of 0.26–0.33 mag into the 28 Dec phase-0.5 minimum if nothing else changed.
 2. **Inversion v4**: add a nebular (Balmer) continuum component and an X-ray-luminosity energy budget; re-test whether Ṁ becomes identifiable (fuel-budget question vs Schaefer 2025's 7.4×10⁻⁴ M☉ ejecta).
 3. **Autocorrelation-aware UV/X test** (block bootstrap over visits).
 4. **DASCH plates**: real photometry of the 1930s–40s pre-eruption dip.
-5. **"Who's next?"**: recurrence-time predictions for known symbiotics (Gaia distances + Swift UV + nova grids), validated retrospectively on DASCH and forward with Gaia DR4 epoch photometry (~Dec 2026). Run an ADS novelty check first.
+5. **"Who's next?"**: recurrence-time predictions for known symbiotics (Gaia DR4 distances + archival Swift UV + nova grids), validated on DASCH. RS Oph needs care: DR4 has an astrometric orbit for it (447 ± 7 d, i = 68° ± 9°, parallax 0.490 ± 0.019 mas), which puts it at 2.0 kpc, not the 2.7 kpc in our family table. Run an ADS novelty check first.
 6. **TESS flicker census** of symbiotics and accreting WDs (extends `tcrb_tess_flicker.py`).
 7. Eruption playbook (calendar `tcrb-eruption-playbook`).
 
-## Gaia DR4 day (2 Dec 2026): pre-registered tests
+## Gaia DR4 on T CrB (scored 22 December 2026)
 
-`scripts/novae/tcrb_gaia_dr4.py` with `celestrium/novae/orbit.py`. These are blind predictions, committed 2026-11-27:
-- **P1:** the epoch-RV orbit at P = 227.5528 d gives K = 23.8 ± 1.5 km/s.
-- **P2:** the RV conjunction agrees with the photometric ephemeris to within 0.05 in phase (mod 0.5).
-- **P3:** a free-period scan lands in 227.46–227.61 d.
+Rules, scores and caveats are in one place: the [pre-registration note](../notes/gaia-dr4-preregistration.md). In short:
 
-P4 (G-band ellipsoidal amplitude 0.105 mag) and P5 (BP−RP bluer through 2015, −0.32 ± 0.03 mag/yr) already hold on DR3. They are therefore not blind.
+| Test | Result |
+|---|---|
+| **P1** velocity amplitude | 24.21 ± 0.09 km/s against 23.8 predicted. Refuted by the coded rule (fit error only); inside the ± 1.5 km/s band the note also gave |
+| **P2** conjunction date | held: 0.003 in phase |
+| **P3** period scan | 227.3 d, outside 227.46–227.61 d. Refuted as written; the window was narrower than DR4's own period error |
+| **P4** astrometric wobble | **held: 0.435 ± 0.033 mas**, p ≈ 10⁻³⁹ |
 
-**EXP-2026-08, pre-registered 2026-11-30:** a T CrB-analogue census on DR4, with hold-out by discovery epoch, BH-FDR 0.10, gates C1–C3 and predictions Q1–Q2. Full design: [`docs/notes/gaia-dr4-preregistration.md`](../notes/gaia-dr4-preregistration.md).
+- **The wobble is the orbit (exploratory).** Its phase agrees with the radial velocities, which the fit never saw, to 4.1° ± 5.5°. The same test on 14 ordinary DR4 binaries behaves as the errors predict. The inclination is 62° ± 6°, with no light-curve model involved.
+- **The masses are close, not closed.** The white dwarf is 1.37 (+0.10, −0.15) M☉ if the giant is 0.93 M☉, and 1.21–1.49 M☉ across giants of 0.70–1.12 M☉.
+- **Photometry checks, never blind** (once labelled "P4" and "P5" here): the G-band half-period amplitude is 0.126 mag, and BP−RP grew bluer by 0.38 ± 0.04 mag/yr over 2015.0–2016.5. DR4's epoch-photometry errors are underestimated until ESA's published renormalisation is applied.
 
 ## EXP-2026-Z · Hidden recurrent novae in a century of Harvard plates (pre-registered 2026-10-14)
 
@@ -65,7 +126,7 @@ Written before any light curve beyond T CrB's was pulled. Thresholds below are f
 How many RNe hide among the "classical" novae? Pagnotta & Schaefer 2014 give 24 ± 4% (three methods spanning 12–35%); ours would be a fourth, direct method.
 
 **Literature position and novelty (ADS, 2026-10-14).**
-- Schaefer has hand-searched plates for the 10 known RNe (Schaefer 2010) and for some of the strong candidates:
+- Schaefer has hand-searched plates for the 10 RNe known in 2010 (Schaefer 2010; AT 2026lck became the eleventh in 2026, arXiv:2612.13832) and for some of the strong candidates:
   - KT Eri, shown to be recurrent (2022);
   - V2487 Oph, superflares in 1941–42 (2024);
   - V745 Sco, an 1897 eruption found via DASCH in 2024.
@@ -194,7 +255,9 @@ How many RNe hide among the "classical" novae? Pagnotta & Schaefer 2014 give 24 
 Abrupt state changes (thermal switch vs truncation vs in-binary obscuration); why T CrB is the UV-faint family member;
 the fuel budget; scoring the published forecasts after the eruption.
 
-**Which minimum is deeper (found 2026-10-14).** Folded on our ephemeris, quiescent AAVSO V (2006–14) has its deeper
+**Which minimum is deeper (found 2026-10-14, half answered 2026-12-22).** *DR4's velocities put the deeper minimum within 0.01
+in phase of the giant's nearest approach, so the literature phase zero is right. What is left is the first possibility below: light our
+model omits on the face the giant turns to the white dwarf.* As written in October: Folded on our ephemeris, quiescent AAVSO V (2006–14) has its deeper
 minimum at phase 0, which is phase 0.99 of the literature light-minimum ephemeris (taken as giant in front). Our
 gravity-darkened Roche giant (`celestrium/novae/roche.py`, blackbody, i = 61°) puts the deeper minimum half an orbit
 later, with the L1 face towards us. Two possibilities: light the model omits (disk, hot spot, irradiated giant), or

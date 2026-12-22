@@ -63,7 +63,7 @@ For cosmic dipole and large-scale structure studies:
 - Set loss $\ell(C, y) = \mathbf{1}[y \notin C]$ (miscoverage) or $\ell_{\text{FPR}}(C, y) = \mathbf{1}[\text{Quasar} \in C \land y \neq \text{Quasar}]$ (stellar contamination).
 - By calibrating threshold $\hat{\lambda}$ on a held-out exchangeable set:
   $$\hat{\lambda} = \inf \left\{ \lambda : \frac{1}{n+1} \sum_{i=1}^n \ell(C_\lambda(X_i), Y_i) + \frac{B}{n+1} \le \alpha_{\text{risk}} \right\}$$
-- This provides an **exact finite-sample guarantee** that the contamination of the quasar sample is bounded below $\alpha_{\text{risk}}$ (e.g. $1\%$).
+- This bounds the *expected* contamination of the quasar sample below $\alpha_{\text{risk}}$ (e.g. $1\%$), in finite samples, **only if** the calibration and target objects are exchangeable. Under a bright-to-faint shift they are not, and measured coverage falls well short (arXiv:2610.30656; CLAUDE.md §3.J, gotcha 4).
 
 ---
 

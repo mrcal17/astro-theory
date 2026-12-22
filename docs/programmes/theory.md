@@ -1,9 +1,11 @@
 # P4 · Theory threads (idea ledger)
 
-**Status**: exploring. Ideas that may graduate into a programme. Current candidates from the 2026-10-13 discussion:
-inflation after ACT DR6 (n_s ≈ 0.974 vs Starobinsky/R², a calibrated model comparison on public likelihoods);
-local f_NL from Quaia scale-dependent bias (× CMB lensing); physics-informed denoising for under-mined archives
-(TESS FFIs, DASCH plates, Gaia XP), validated by injection. Run an ADS novelty check before graduating any thread.
+**Status**: exploring; reviewed 22 December 2026. **T7** (one BAO–CMB mismatch behind several puzzles) is new, has a working pilot and is closest to graduating. T1 and T2 stay open, T3 and T4 moved into P1, T5 is parked, T6 is on watch.
+
+Three earlier candidates are closed, because others have done them:
+- *Inflation after ACT.* The high n_s is not ACT's own: ACT alone gives 0.9666 ± 0.0076, and the CMB together gives 0.9693 ± 0.0029. It rises to 0.974 only when DESI's BAO is added (arXiv:2512.05108). The tension with Starobinsky inflation "holds only for ΛCDM" (arXiv:2607.28445). What is left of the question lives in T7.
+- *Local f_NL from Quaia.* Done twice: −20.5 +19.0/−18.1 (arXiv:2504.20992) and −3 ± 14 (arXiv:2601.16948). DESI DR1 is tighter, −3.6 ± 9 (arXiv:2411.17623).
+- *Physics-informed denoising of old archives.* Never got a specific question. EXP-Z tried a learned detector on plates and it lost to a simple one.
 
 ---
 
@@ -51,6 +53,11 @@ resums into a non-perturbative exponential.
 methods for P(ζ)) are genuinely paper-and-pencil + light numerics — within reach of a theory
 desk with the right hands. The *forecasting* angle (which inflation+tail model predicts what PBH
 mass function, vs. which observational window) is a structured-table artifact we build well.
+
+**2026 update.** Two developments. Cruces (arXiv:2611.15050) argues that the usual stochastic-inflation equations are quantitatively
+justified only at linear order. If that holds, brute-force Langevin runs and learned steppers (T2) solve the wrong equation in the tail.
+Teuscher (arXiv:2607.16152) carries non-Gaussian tails into halo and void abundances, which gives this thread its first late-time
+observable. *Next move:* reproduce the ζ^(3/2) tail for one potential, then ask what it predicts for the rarest voids.
 
 **Status:** `exploring`. Refs added to `refs.bib`. Cross-links: PBH attack-surface (project **D**,
 [`candidates.md`](../history/candidates-2026-06.md)); reheating/oscillons (project **F**, [`directions.md`](../reference/directions.md)).
@@ -139,35 +146,20 @@ validation case); project **F** (preheating lattices = the open epiplexity quest
 
 ---
 
-## T3 · Simulation-based inference (SBI) for the Euclid dipole — *ML that serves the active line*
-**Question.** The cosmic-dipole measurement on Euclid DR1 has an **intractable likelihood**: a
-partial, non-uniform footprint × a selection function × clustering noise. That is the textbook
-setting for **simulation-based inference** (neural posterior / ratio estimation, e.g. the `sbi`
-package): forward-model mock catalogues on the DR1 footprint, train a neural estimator to infer the
-dipole amplitude D *and its degeneracy with selection systematics*, with calibrated uncertainties.
+## T3 · Simulation-based inference for the dipole (merged into P1, 22 December 2026)
+The idea: a partial footprint, a selection function and clustering noise make the dipole likelihood intractable, so learn it from mocks.
+Others have now used simulation-based inference on CatWISE (arXiv:2602.05070) and on radio surveys (arXiv:2607.25703, 2610.35207).
+What nobody has published is a fit that treats selection templates and clustering together. That is EXP-2026-07b on the
+[dipole page](./dipole.md), and it starts with a plain likelihood. SBI comes back only if that likelihood fails its injection test.
+**Status:** `merged` → P1.
 
-**Why it's the strongest ML thread we have.** It plugs straight into the **active build**
-([`euclid-dr1-prep.md`](./dipole.md), tasks 3–4: partial-sky estimator + mock/null suite):
-SBI *is* a principled partial-sky estimator with built-in significance calibration, and it reuses the
-M1–M5 machinery as the forward model. Small-GPU-tractable, plays to Leon's ML background, and — unlike
-T1/T2 — it earns its keep on the line we're actually committed to. **Priority candidate.**
-**Status:** `exploring`. Cross-links: project **G** (the dipole); `euclid-dr1-prep.md`.
+## T4 · Normalising flows for selection functions and rare events (merged, 22 December 2026)
+Two uses with nothing in common except the tool. Learning a survey's selection function belongs to P1 (EXP-2026-07b). Drawing deep-tail ζ
+events belongs to T2. **Status:** `merged` → P1 and T2.
 
-## T4 · Normalising flows — selection functions *and* rare-event importance sampling (dual-use)
-**Question.** Two of our hardest problems are both density-estimation problems a normalising flow fits
-natively: (a) **learn a survey's selection function** as a flow over the catalogue density, to cleanly
-separate a *kinematic* dipole from a *selection* gradient (serves G/Euclid); (b) use a flow as an
-**importance-sampling proposal** to actually draw deep-tail ζ events (the exact fix for the GNCA
-sample-starvation in T2). One tool, two of our bottlenecks. **Status:** `watch`. Cross-links: T2
-(rare-event sampling), T3 (selection modelling), project **G**.
-
-## T5 · Symbolic regression as the interpretable complement to NCA (PySR)
-**Question.** Where epiplexity says "learnable structure exists," can we *write it down*? Symbolic
-regression (PySR) finds parsimonious closed forms from simulation data — e.g. rediscover the ζ^(3/2)
-tail exponent, or an effective β(model-params) scaling law. Cheaper and far more interpretable than an
-NCA/black-box surrogate, and on-brand for a wing that prizes defensible, legible results. The natural
-**third step** after epiplexity (is there structure?) and before any black-box surrogate.
-**Status:** `watch`. Cross-links: T1, T2 (the interpretable alternative to NCA).
+## T5 · Symbolic regression as the readable alternative to a black box (parked, 22 December 2026)
+Where T2 finds learnable structure, PySR could write it down, for example by rediscovering the ζ^(3/2) exponent. There is nothing to run
+it on until T2 has data. **Status:** `parked`; it reopens when T2's first dataset exists.
 
 ## T6 · Horizons as finite systems: the null-cone quantization of gravity (opened 2026-11-27)
 **Question.** If a causal diamond of bounded size has a *finite-dimensional* Hilbert space, what does that imply for the
@@ -179,13 +171,51 @@ on intersecting null cones at finite G_N, quantizes the reduced phase space (Gau
 Lorentzian path integral with absolutely convergent sums. The checks it reports: a finite non-perturbative graviton pair amplitude
 (where the G_N expansion diverges logarithmically), Bekenstein–Hawking entropy for marginally trapped surfaces, Sen's one-loop log
 coefficient for large Schwarzschild black holes, and the semiclassical Einstein equations at one loop.
-**Honest read.** Every check is a consistency test against known results. None is a new observable, and there is no matter yet.
-The new claims are the finite amplitude and the finite-dimensional diamond. Nothing in our data tests them directly. The nearest
-contact is the horizon/complexity reading cluster below (Susskind 2016; the dS time-reversal paper), which this thread now absorbs.
+**Honest read.** Every check is a consistency test against known results. None is a new observable.
+The new claims are the finite amplitude and the finite-dimensional diamond.
+**Update, 22 December 2026.** The paper is contested. Mogni's Comment (arXiv:2611.40520) says the finite dimension is not established,
+and we found no reply. Silva (arXiv:2611.36695) finds that the full clock reading is infinite at every coupling. Ageev (arXiv:2612.15375) adds
+matter. Wait for this to settle before building on it. Nothing in our data tests them directly. The nearest
+contact is the horizon/complexity reading set below (Susskind 2016; the dS time-reversal paper), which this thread now absorbs.
 What we can do is read the paper properly and reproduce one calculation (the log coefficient, or the pair amplitude) with symbolic tools.
 That is a check on the AI-assisted algebra, not on nature. Related precedent: Wieland, *Quantum geometry of the null cone*
 (PRD 112, 044042, 2025); Ciambelli & Klinger, arXiv:2607.07785 (operator-algebraic quantization on null hypersurfaces).
-**Status:** `watch`. Cross-links: unfiled cluster 2 (horizons, complexity); P5 dark-sector threads (none yet).
+**Status:** `watch`. Cross-links: the July 2026 reading set below; P5 dark-sector threads (none yet).
+
+## T7 · One mismatch behind several puzzles? (opened 2026-12-22)
+**Question.** Four headline anomalies share one ingredient, DESI's BAO distances: dark energy that seems to weaken (w0wa), neutrino
+masses that come out near or below zero, a high n_s that disfavours Starobinsky inflation, and a CMB optical depth that some analyses want higher.
+Are these four discoveries, or four views of one small disagreement between BAO and the CMB about the matter density?
+**Why it's live.**
+- The evidence for changing dark energy has slipped from 3.1σ to 2.7σ with new DESI data (arXiv:2607.27410), and is 3.1–3.3σ with merged
+  supernovae (arXiv:2609.05053). New host-galaxy masses push one supernova sample the other way, to 4.0σ (arXiv:2609.05321).
+- One distance bin, luminous red galaxies at z = 0.706 ("LRG2"), supplies the whole BAO preference (arXiv:2609.04334).
+- An optical depth of 0.09, or a larger lensing amplitude, restores agreement inside ΛCDM (arXiv:2612.18978).
+- n_s falls back to 0.969 when BAO is removed (arXiv:2512.05108).
+- *Against us:* the "negative" neutrino mass appears about equally in geometry and in growth (arXiv:2610.20977). Growth is not BAO, so one
+  mismatch may not be enough.
+
+**Pilot (22 December 2026, exploratory).** [`bao_cmb_mismatch.py`](../../scripts/theory/bao_cmb_mismatch.py) fits DESI's 13 public distances
+with a compressed CMB prior in ten seconds. It reproduces DESI's own numbers: Ω_m = 0.297 from BAO alone (0.2975 ± 0.0086 published) and
+Δχ² = −7.9 for w0wa (−8.0 published). Then we dropped one redshift at a time:
+
+| Dropped bin | BAO–CMB mismatch in ΛCDM | w0wa preference |
+|---|---|---|
+| none | 1.6σ | 2.3σ |
+| **z = 0.706 (LRG2)** | **1.1σ** | **1.4σ** |
+| any other single bin | 1.5–1.9σ | 2.2–2.5σ |
+
+This agrees with arXiv:2609.04334 by a different route. It is a leave-one-out on a bin others had already flagged, so it carries no weight as a discovery.
+
+**Predictions, fixed before the other three puzzles are fitted.** Using the same data with and without LRG2:
+1. *n_s:* at least 40 % of the shift caused by adding BAO disappears without LRG2.
+2. *Σm_ν:* the 95 % limit loosens by at least 0.02 eV without LRG2.
+3. *τ:* the preferred optical depth moves toward the CMB-only value without LRG2.
+4. *The next DESI BAO release:* the LRG2 distances move toward the ΛCDM curve set by the other bins, and w0wa from BAO + CMB falls below 2σ.
+
+**What would kill it.** Predictions 1–3 fail in two of three cases, or a new DESI release strengthens w0wa with LRG2 left out.
+**Cost.** $0 for the pilot; predictions 1–3 need public CMB likelihoods or chains and a few CPU-hours. That access is *not yet tested*.
+**Status:** `graduating`. Results: `docs/results/t7_bao_cmb_mismatch.json`. Cross-links: `directions.md` (dark energy, birefringence).
 
 ---
 
@@ -193,22 +223,12 @@ That is a check on the AI-assisted algebra, not on nature. Related precedent: Wi
 - Consistency relations / squeezed limits as model-independent discriminators (the other half of
   the Creminelli toolkit) — does any live anomaly touch them?
 - EFT-of-inflation operator basis → which operators are observationally reachable by 2027 data.
-- Diffusion/generative models for fast survey mocks on the DR1 footprint (feeds T3's null suite).
+- Cosmic birefringence is 4.8σ if instrument priors are taken at face value (arXiv:2608.06480), but 0.05° ± 0.12° when Planck is
+  calibrated from ACT (arXiv:2612.13768). A calibration question for now, not a theory one.
 
-### Unfiled reading set (July 2026 — PDFs local in `docs/reference/papers/`, git-ignored)
-Seven papers pulled but not yet classified into a thread; two visible clusters:
-
-**Self-organized criticality + stochastic-dynamics machinery** (reads T2-adjacent —
-the SPDE/ergodicity toolkit under stochastic inflation's Fokker–Planck):
-- Moffat, *A Self-Organized Critical Universe* (gr-qc/9702014, 1997)
-- Jin & Li, *The Self-Organized Criticality of Dark Matter in the Early Universe* (arXiv:2409.18103)
-- Hairer & Mattingly, *Yet another look at Harris' ergodic theorem for Markov chains* (arXiv:0810.2777)
-- Bruned, Chandra, Chevyrev & Hairer, *Renormalising SPDEs in regularity structures* (JEMS 23, 2021)
-
-**Horizons, complexity, wormholes** (new territory — no existing thread covers it):
-- Susskind, *Computational complexity and black hole horizons* (Fortschr. Phys. 64, 2016)
-- Betzios & Papadoulaki, *Wilson Loops and Wormholes* (arXiv:2311.09289)
-- *Is Time Reversal in de Sitter Space a Spontaneously Broken Gauge Symmetry?* (arXiv:2603.12434, 2026)
-
-Cluster 2 now lives in T6 (2026-11-27). Next touch: fold cluster 1 into T2's stochastic-dynamics story;
-say why cluster 2 is here (idle curiosity is a fine answer — then park it explicitly).
+### Reading set of July 2026 (PDFs local in `docs/reference/papers/`, git-ignored)
+Filed on 22 December 2026, so nothing is left unclassified:
+- **T2 (stochastic dynamics):** Moffat, *A Self-Organized Critical Universe* (gr-qc/9702014); Jin & Li (arXiv:2409.18103);
+  Hairer & Mattingly (arXiv:0810.2777); Bruned, Chandra, Chevyrev & Hairer (JEMS 23, 2021).
+- **T6 (horizons):** Susskind, *Computational complexity and black hole horizons* (Fortschr. Phys. 64, 2016); Betzios & Papadoulaki
+  (arXiv:2311.09289); *Is Time Reversal in de Sitter Space a Spontaneously Broken Gauge Symmetry?* (arXiv:2603.12434).

@@ -11,11 +11,11 @@ Read this first when picking up work in this repo.
 calibrated inference machinery, and a set of research programmes run on real data with honest uncertainties.
 
 **Research programmes** (one page each in [`docs/programmes/`](./docs/programmes/); all five side by side, with state, next step and next date, in the board in [`docs/README.md`](./docs/README.md#programme-board): keep it current):
-- **P1 Cosmic dipole** ([`dipole.md`](./docs/programmes/dipole.md)): Quaia/CatWISE/NVSS machinery; Euclid DR1-Foundation (12 Nov 2026; full DR1 mid-2027).
-- **P2 Accreting white dwarfs & recurrent novae** ([`novae.md`](./docs/programmes/novae.md)): T CrB status, the symbiotic RN family, "who's next".
-- **P3 Calibrated triage engines** ([`transients.md`](./docs/programmes/transients.md)): evidential classifiers + conformal gating, being rebuilt on real labelled data.
-- **P4 Theory threads** ([`theory.md`](./docs/programmes/theory.md)): idea ledger (inflation after ACT, f_NL, denoising, null-cone quantum gravity, ...).
-- **P5 Particles & the dark sector** ([`particles.md`](./docs/programmes/particles.md)): CERN open data (CMS 2012 dimuons first), Fermi 20 GeV halo, LZ230616 watch.
+- **P1 Cosmic dipole** ([`dipole.md`](./docs/programmes/dipole.md)): is the quasar dipole excess on the sky or in the catalogues? Next: templates and clustering in one fit (EXP-2026-07b); full Euclid DR1 mid-2027.
+- **P2 Accreting white dwarfs & recurrent novae** ([`novae.md`](./docs/programmes/novae.md)): T CrB status and its Gaia DR4 orbit, the symbiotic RN family, "who's next", missed novae confirmed by Gaia DR4 spectra (EXP-2026-09).
+- **P3 Calibrated triage engines** ([`transients.md`](./docs/programmes/transients.md)): evidential classifiers + conformal gating, being rebuilt on real labelled data (EXP-2026-11 tests whether vacuity is worth having).
+- **P4 Theory threads** ([`theory.md`](./docs/programmes/theory.md)): idea ledger; T7 (one BAO–CMB mismatch behind several puzzles) is closest to graduating.
+- **P5 Particles & the dark sector** ([`particles.md`](./docs/programmes/particles.md)): CERN open data (CMS 2012 dimuons done), LZ230616 on its public HEPData tables, a neutrino recipe for T CrB.
 
 **Where things live**:
 - Experiment ledger (single source of truth, with the 2026-10-14 audit status of every result): [`docs/ledger.md`](./docs/ledger.md).
@@ -39,9 +39,9 @@ celestrium/                 the package
   engines/                  evidential ML (AstroJev family, fused ops, calibration, data streamers)
   dipole/                   P1 code     novae/  P2 code     transients/  P3 code     particles/  P5 code     explore/  parked synthetic-only modules
   cli.py hub.py dashboard.py config.py paths.py net.py watchlist.py modal_app.py   surfaces and shared infrastructure
-scripts/<programme>/        runnable experiments: dipole/ novae/ engines/ transients/ particles/ explore/ infra/
+scripts/<programme>/        runnable experiments: dipole/ novae/ engines/ transients/ theory/ particles/ explore/ infra/
 docs/                       ledger.md, programmes/, results/, figures/, reference/, engineering/, manuscripts/, history/
-tests/                      hermetic test suite (`python -m pytest`; 337 fast tests, slow ones marked `slow`)
+tests/                      hermetic test suite (`python -m pytest`; 345 fast tests, slow ones marked `slow`)
 data/ checkpoints/ cache/   local only (git-ignored)
 Archive/                    shelved June 2026 dipole pipeline (G)
 site/                       public site (astro.subsurfaces.net): hub + object pages, generated from docs/ at build
@@ -63,6 +63,9 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
   - Epistemic vacuity: $u_{\rm epi} = K / S$ with $S = \sum_k \alpha_k$
 - **Gating Policy**: High-cost follow-up (e.g. 8m GMOS spectroscopy `GEMINI_RAPID_TOO`) requires $p_{\rm target} \ge \hat{\lambda}_{\rm CRC}$ **AND** $u_{\rm epi} \le 0.35$ **AND** lower bound $p - 1.96\sigma \ge 0.40$.
 - **Reward Doubt**: Ambiguous or high-vacuity targets must route to low-cost robotic screening (`LCOGT_SCREENING_TOO`) to collapse uncertainty before spending scarce 8m aperture time.
+- **Two known weaknesses of this gate (found 2026-12-22, not yet fixed in code)**:
+  1. *One symbol, two rules.* The conformal set uses $p_k \ge 1 - \hat{\lambda}$ and the gate uses $p_{\rm target} \ge \hat{\lambda}$. They agree only at $\hat{\lambda} = 0.5$; at EXP-D's $\hat{\lambda} = 0.43$ the gate is the looser of the two, and the conformal guarantee does not cover it. In new code require $p_{\rm target} \ge \max(\hat{\lambda}, 1 - \hat{\lambda})$.
+  2. *The vacuity cut-off is not derived from anything.* The code and docs use 0.20, 0.25, 0.30, 0.35, 0.45, 0.50 and 0.58 in different places, and $K/S$ depends on the number of classes, so no single number can be right. EXP-2026-11 decides whether the cut stays. Do not add new hard-coded vacuity thresholds before it reports.
 
 ### B. Disentangled RLCD Optimization (TUM 2026 / Bani-Harouni et al.)
 - **Gotcha**: Training confidence or calibration heads end-to-end with representation backbones corrupts embedding geometry and leads to mode collapse.
@@ -85,7 +88,7 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
 
 ### F. Hermetic Test Integrity
 - **Standard**: All tests in `tests/` must execute 100% hermetically without internet access. Data streamers, brokers (GraceDB, ALeRCE), and TAP clients must supply local synthetic/cached fallbacks.
-- Verify regularly: `python -m pytest` (337 fast tests pass as of 2026-12-02).
+- Verify regularly: `python -m pytest` (345 fast tests pass as of 2026-12-22).
 
 ### G. Windows PowerShell UTF-8 Encoding for Modal CLI
 - **Gotcha**: Windows PowerShell defaults to `cp1252` encoding, causing Modal CLI to crash with `'charmap' codec can't encode character '\u2713'` (checkmark) when rendering terminal status.
@@ -94,6 +97,8 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
 ### H. Astronomical Time & Ephemeris Standards (GPS vs Unix Epoch)
 - **Gotcha**: GraceDB trigger times `t_0` are in **GPS seconds** (elapsed since 1980-01-06 00:00:00 UTC), NOT Unix epoch timestamps. Treating GPS seconds as Unix seconds shifts dates by ~3,657 days (~10 years), placing GW170817 in 2007.
 - **Standard**: Always convert GPS timestamps via `astropy.time.Time(float(gps_seconds), format="gps").utc.mjd` (properly accounting for leap seconds).
+- **Gaia epoch times**: DR4 epoch tables give days (epoch astrometry: nanoseconds) since **J2010.0 = JD 2455197.5**, not JD. Convert once, in the loader, and never again. Subtracting the offset twice shifted T CrB's orbit by 16.6 d and faked a 4σ result on 2026-12-22.
+- **Orbit conventions**: before trusting a new orbit fit, run it on catalogued binaries and check that phases, node and size come back (`scripts/novae/tcrb_dr4_phase_controls.py` is the pattern).
 
 ### I. Astrometric Coordinates, Sexagesimal Formatting, & Spatial Prior Leaks
 - **Gotcha 1 (Coordinate rotations)**: Never approximate Galactic coordinates $(l, b)$ using naive linear offsets like `(ra + 60, dec + 15)` or swap $(l, b)$ with $(\alpha, \delta)$. Always use strict spherical transforms via `astropy.coordinates.SkyCoord(ra, dec, unit="deg", frame="icrs").galactic`.
@@ -104,6 +109,7 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
 - **Gotcha 1 (FDR vs FAR under pure null)**: Under an empty-sky null hypothesis (zero true kilonovae), *every* trigger is a false discovery (${\rm FDP} = 1$). A field's FDR is 1 if it triggered at all, and 0 otherwise. Empirical FDR across fields is $\frac{\text{fields with } \ge 1 \text{ trigger}}}{N_{\rm fields}}$ (the quantity CRC bounds in expectation). Reporting per-candidate trigger rates as "FDR" conceals high field-level false alarm risk. Report both `empirical_fdr` and `per_candidate_false_alarm_rate` transparently.
 - **Gotcha 2 (Conformal finite-sample edge case)**: When $\lceil (n+1)(1-\alpha) \rceil > n$, the conformal quantile is unbounded ($+\infty$), not finite. Never silently fall back to an arbitrary threshold (e.g. $\hat{\lambda}=1.0$) claiming zero empirical risk. The calibration routine must flag feasibility and issue explicit warnings when no threshold achieves the risk bound.
 - **Gotcha 3 (Oracle / Ground-Truth Leaks)**: Active triage gates and alert filters must never read simulation metadata (e.g. `alert.metadata['archetype']` or synthetic visibility tags like `mag=99` on non-kilonova tiles). Triage decisions must depend exclusively on observational features and model evidential posteriors.
+- **Gotcha 4 (Conformal guarantees are marginal and assume exchangeability)**: coverage holds on average over objects drawn like the calibration set. It does not hold per class, per magnitude bin, or after a shift. FLARE's nominal 90 % sets cover 55 % of real light curves when a model trained on full curves sees five-day ones (arXiv:2610.30656). Always report coverage per class and on the shifted set, and never write "exact finite-sample guarantee" without naming the assumption.
 
 ### K. Dipole Statistics, Harmonic Sign Conventions, & Deprojection
 - **Gotcha 1 (Condon-Shortley Phase Sign)**: Spherical harmonic decompositions $Y_\ell^m$ require strict adherence to the Condon-Shortley phase $(-1)^m$. Omitting it causes the recovered dipole direction to be flipped by $180^\circ$ in Galactic longitude ($l \to l \pm 180^\circ$).
@@ -127,6 +133,15 @@ New programme code goes in its subpackage and its scripts in `scripts/<programme
 ### O. Untrained Model Checkpoints & Test Fixtures
 - **Gotcha**: When neural network checkpoints are gitignored, instantiating triage engines without an explicit checkpoint or trained model silently runs on untrained random weights.
 - **Standard**: Engines must explicitly warn when running on uncalibrated/random weights. Unit and integration tests must train small hermetic models or use dedicated test fixtures (`trained_multimessenger_model`) rather than assuming untracked checkpoints exist on disk.
+
+### P. Running a Blind Test (lessons of the Gaia DR4 and Zone of Avoidance tests, 2026-12-22)
+- **One test, one rule.** Write the decision rule once, with its error model, in the note *and* the script. T CrB's P1 had ± 1.5 km/s in the note and 3× the fit error in the code; the measurement passed one and failed the other. The stricter rule is the operative one, and both readings get reported.
+- **A window must be wider than the measurement error it will meet.** P3's 0.15 d window was as narrow as DR4's own period error, and a 10 % gate with 10 % errors (EXP-05, Z2) can only return "undecided". Forecast the error first, then set the gate.
+- **Controls before claims.** Run the same code on objects with known answers. Fourteen ordinary binaries exposed a bug that looked like a 4σ discovery.
+- **"Not in our catalogue" is not "new".** Check VSX, SIMBAD, TNS, OGLE and the discovery papers before writing the word, and treat a server that is down as an open question, not as silence. All three of our first "unrecorded" novae turned out to be known. When `simbad.cds.unistra.fr` is down, `simbad.idia.ac.za` works; test it on T CrB first.
+- **Release day belongs to the collaboration.** Gaia published its own symbiotic census with DR4 and made EXP-08 redundant. For a big release, ask what the team cannot or will not do: joint fits across archives, null results, odd single objects.
+- **Freeze, then append.** Never edit a pre-registration after the data. Add a dated section with scores, corrections and anything exploratory labelled as such.
+- **Bootstrap whole visits, not single exposures.** Transits minutes apart are not independent; counting them as if they were shrank T CrB's K error by 40 %.
 
 ---
 

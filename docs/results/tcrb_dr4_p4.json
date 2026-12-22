@@ -1,0 +1,61 @@
+{
+ "run": "2026-12-22T21:13+00:00",
+ "prediction": "P4",
+ "release": "gaiadr4",
+ "file": "data/gaia/gaiadr4/tcrb_epoch_astrometry.ecsv",
+ "columns": {
+  "t": "obs_time_tcb",
+  "tb": "obs_time_bary_corr",
+  "psi": "scan_pos_angle",
+  "f": "parallax_factor_al",
+  "w": "centroid_pos_al",
+  "s": "centroid_pos_error_al",
+  "ok": "used_by_agis_al"
+ },
+ "n_rows": 230,
+ "n_ccd": 1783,
+ "agis_transits_lost": 0,
+ "agis_excess_noise_mas": 0.24189289,
+ "five_parameter_check": {
+  "parallax": [
+   1.1181,
+   0.0193
+  ],
+  "pmra": [
+   -4.4413,
+   0.0054
+  ],
+  "pmdec": [
+   12.0629,
+   0.0098
+  ]
+ },
+ "verdict": "held",
+ "reason": "orbit detected at the spectroscopic period, alpha in band",
+ "fit": {
+  "n": 202,
+  "period_d": 227.5528,
+  "chi2_single": 508.42459941862535,
+  "chi2_orbit": 192.99999999999997,
+  "F": 78.85614985465635,
+  "p_value": 1.5481331996951337e-39,
+  "jitter_mas": 0.14700819030476814,
+  "alpha_mas": 0.4348190812556557,
+  "alpha_lo_mas": 0.4045473495096487,
+  "alpha_hi_mas": 0.46967602506870826,
+  "alpha_sd_mas": 0.03334104096532948,
+  "alpha_null_mas": 0.045632762841549025,
+  "cos_i": 0.45795791573092137,
+  "plx_mas": 1.0708522164416092,
+  "plx_err_mas": 0.03253308900698636
+ },
+ "inclination_deg_from_cos_i": 62.744586158632906,
+ "scan_peak_d": 225.92133353184462,
+ "scan_top5_d": [
+  225.92133353184462,
+  225.65066753436062,
+  226.19232419081976,
+  225.38032580940566,
+  226.4636399007144
+ ]
+}

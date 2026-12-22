@@ -151,30 +151,18 @@ the entire result is **limited by the instrumental polarization-angle miscalibra
 needs detector-team calibration knowledge — far less desk-tractable than G. Keep as a
 "watch / partial-entry" candidate, not a first build.
 
-## Updated shortlist
+## Where each direction stands (22 December 2026)
 
-| Project | Quadrant | Type | 2025 vol. | First build? |
-|---|---|---|--:|---|
-| **G cosmic-dipole / isotropy audit** | **low-effort / desk** | **cross-catalogue re-analysis, >5σ live** | **~12/yr** | **NEW TOP PICK** |
-| A wide-binary gravity | low-effort / desk | re-analysis, real result | ~11/yr | yes (twin of G) |
-| F reheating→GW scorecard (narrow) | low-effort / desk | theory table, high ceiling | ~11–13/yr | strong next |
-| C / C′ census + field map | low-effort / desk | living DB + steering | — | background |
-| H cosmic birefringence | low-effort but calib-limited | anomaly, needs instrument cal | ~24/yr | watch |
-| B Dyson re-analysis | low-effort / desk | frozen-archive re-analysis | ~2/yr | later |
-| D PBH attack-surface | crowded | falsification map | ~353/yr | later (map only) |
-| E galaxy-formation audit | flank of crowded | systematics audit | ~313/yr | opportunistic |
+This page is the June–July 2026 leverage argument. The projects below have since moved, and their live state is on the
+[programme board](../README.md#programme-board).
 
-**Revised operating decision:** **G is the new lead** — it dominates A on stakes (isotropy vs.
-a binary-star test), matches it on tractability, beats it on simplicity (catalogue counting),
-and is comparably uncrowded but at *higher, rising* significance. G and A are methodological
-twins (both are "the anomaly is real iff the selection function is clean"), so doing G first
-builds the exact curation muscle A needs. Keep **F** as the high-ceiling theory bet and **C′**
-as the standing steering layer.
+| Project | Where it lives now |
+|---|---|
+| **G** cosmic dipole / isotropy audit | the lead build, now [P1](../programmes/dipole.md) |
+| **F** reheating → gravitational-wave scorecard | not started; inflation threads are in [P4](../programmes/theory.md) |
+| **H** cosmic birefringence | watch; see [P4](../programmes/theory.md) |
+| **A** wide-binary gravity | not started; Gaia DR4 is now out |
+| **C / C′** census and field map | [`field-map.md`](./field-map.md); not kept current |
+| **B** Dyson re-analysis, **D** PBH attack surface, **E** galaxy-formation audit | parked |
 
-## Implementation proposals (Jul 2026)
-
-Three concrete `celestrium/` modules for G-Euclid pre-DR1 work are now documented in
-[`euclid-dr1-prep.md`](../programmes/dipole.md#proposed-implementations-jul-2026):
-**forecast.py** (σ_D partial-sky forecast — the gate task), **mocks.py** (mock + null
-pipeline for significance calibration), and **ellis_baldwin.py** (D_kin pre-registration
-for Euclid bands). Priority order: forecast → mocks → Ellis–Baldwin.
+The significances quoted above are the published ones. Ours, with clustering-aware errors, are lower (4.0σ for CatWISE at |b| > 30°; EXP-2026-07).

@@ -59,20 +59,20 @@ not "download Rubin images".
 
 ---
 
-## 2. Key release calendar (2026–2027)
+## 2. Release dates
 
-| Date | Release | Why it matters to us |
+Dates live in one place, `celestrium/watchlist.json` (`celestrium calendar`, or the site's Dates section), so this page no longer
+keeps its own copy. What recent releases changed for us, as of 22 December 2026:
+
+| Release | State | What it opens here |
 |---|---|---|
-| 19 Mar 2025 | Euclid **Q1** (deep fields, ~63 deg²) | photo-z / high-z flank (E); live now |
-| Jul 2025 | **SDSS-V DR19** | spectro census, BHM/MWM |
-| **24 Jun 2026** | Euclid **Q2** — Galactic Bulge Survey | stellar/microlensing; **off our cosmology axes** |
-| **Jul–Sep 2026** | Rubin **DP2** (deep coadds) | data-rights-gated; watch for open subsets |
-| **12 Nov 2026** | Euclid **DR1-Foundation** (~1900 deg² wide; full DR1 mid-2027) | ★ first deep optical/NIR, WISE/Gaia-independent → dipole test ([`euclid-dr1-prep.md`](../programmes/dipole.md)) |
-| **~late 2026** | **Gaia DR4** (full astrometry + epoch data) | huge: wide binaries (A), QSO astrometry, variability |
-| 2026 (rolling) | **SPHEREx** quick releases (all-sky NIR spectra) | ★ all-sky selection-independent — dipole sibling probe |
-| ~2027 | **DESI DR2**, Rubin **DR1** | next-gen spectro + optical; mostly forecast/prep now |
-
-*Verify each date before quoting in an analysis — release schedules slip.*
+| **Gaia DR4** | out 2 Dec 2026 | epoch RVs, epoch astrometry and epoch photometry for every source. Read the [known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) first |
+| **Euclid DR1-Foundation** | out 12 Nov 2026 | a rehearsal of the independent dipole test ([`dipole.md`](../programmes/dipole.md)) |
+| **eROSITA-DE DR2** | out 31 Jul 2026 | ~1.9M X-ray point sources with a deeper hard band and published counterparts: next input for the Zone of Avoidance test |
+| **LoTSS DR3** | out 19 Feb 2026 | the radio dipole rerun still outstanding in P1 |
+| **IceTracks-DR2** (IceCube, 14 years) | out 21 May 2026 | replaces the 10-year set P5 cites |
+| **GWTC-6.0** | out 16 Dec 2026 | 490 events with posterior samples |
+| **Rubin** | alerts public; DP2 (15 Dec 2026) data-rights only; DR1 Jul–Nov 2028 | alert-level work only |
 
 ---
 
@@ -90,7 +90,7 @@ Access key: **open** (anonymous) · **have** (credential configured here) · **w
 | **ASAS-SN Sky Patrol v2** | 2012→now, V/g≲17, all sky | light curves anywhere | open (`pyasassn`) | — |
 | **ZTF** (IRSA light curves; forced photometry ZFPS) | 2018→now, r≲20.5, north | DR light curves; forced phot at any position | open (DR); **want** ZFPS account (email registration) | via `tap.py` (IRSA) |
 | **ATLAS** forced photometry | 2015→now, c/o≲19.5, all sky | forced phot at any position | **want** (free account + token) | — |
-| **Gaia** DR3 epoch phot / alerts → **DR4** (Dec 2026) | 2014→2020(DR4), G≲20 | epoch photometry, XP spectra, astrometry; Gaia Alerts | open; optional archive account for big async jobs | `tap.py` ✓ |
+| **Gaia DR4** (Dec 2026); Gaia Alerts | Jul 2014→Jan 2020, G≲20 | epoch photometry, RVs, astrometry and spectra | open; optional archive account for big async jobs | `tap.py`, `scripts/novae/gaia_release_pull.py` ✓ |
 | **OGLE** (bulge/disk), **KMTNet**, **VVV/VVVX** (NIR) | 1992→now, dense fields | bulge light curves; NIR variability | open (download / VizieR) | `vizier.py` |
 | **TESS / Kepler / K2** | 2009→now, minutes cadence | flicker, rotation, eclipses | open (MAST) | `mast.py` ✓ |
 | **Brokers**: ALeRCE, Fink, Lasair, ANTARES | live alerts (ZTF → Rubin) | alert streams, cross-matches | open (Lasair token: **want**) | `alerce.py` |
@@ -103,7 +103,7 @@ Access key: **open** (anonymous) · **have** (credential configured here) · **w
 | **Swift** UVOT / XRT (HEASARC) | UV + soft X-ray monitoring of novae/symbiotics | open | `heasarc.py`, `fetch_tcrb_swift_*.py` ✓ |
 | **GALEX** | FUV/NUV all-sky snapshot (2003–13) | open (MAST) | `mast.py` |
 | **HST/IUE** spectra | UV spectroscopy archives (IUE: 1978–96, many symbiotics) | open (MAST) | `mast.py` |
-| **XMM-Newton**, **Chandra**, **NuSTAR**, **NICER**, **eROSITA DR1** | X-ray spectra/timing; eROSITA half-sky survey | open (HEASARC / ESA / MPE) | `heasarc.py` |
+| **XMM-Newton**, **Chandra**, **NuSTAR**, **NICER**, **eROSITA DR2** (HEASARC has only DR1) | X-ray spectra/timing; eROSITA half-sky survey | open (HEASARC / ESA / MPE) | `heasarc.py` |
 | **MAXI**, **Swift/BAT** | daily all-sky X-ray monitoring | open | — |
 | **Fermi-LAT** | GeV γ-rays (nova shocks) | open (FSSC) | — |
 
@@ -158,14 +158,14 @@ edge* can add now (open access + selection-systematics-limited + uncrowded + fou
 
 | Dataset | Quality | Leverage (us) | Why |
 |---|:--:|:--:|---|
-| **Euclid DR1** (Oct) | ★★★★★ | ★★★★★ | WISE/Gaia-independent dipole test; we're building the pipeline now |
-| **CatWISE/Quaia/NVSS** | ★★★☆ | ★★★★★ | live >5σ anomaly, selection-limited = our edge (the G work) |
+| **Euclid DR1** | ★★★★★ | ★★★★ | WISE/Gaia-independent dipole test, but DR1-Foundation is too small a sky to decide it (1.6σ) |
+| **CatWISE/Quaia/NVSS** | ★★★☆ | ★★★★★ | live 3–5σ anomaly, selection-limited = our edge (P1) |
 | **SPHEREx** (2026) | ★★★★ | ★★★★ | all-sky, selection-independent; new, uncrowded dipole/ISW sibling |
-| **Gaia DR3 → DR4** | ★★★★★ | ★★★★ | wide-binary gravity (A), QSO astrometry; DR4 is a big new surface |
+| **Gaia DR4** | ★★★★★ | ★★★★★ | the first public epoch RVs and epoch astrometry: orbits, variability and accretion for every source |
 | **DESI DR1** | ★★★★★ | ★★★★ | spectro-z truth, BAO, peculiar-velocity/bulk-flow front; open |
 | **TESS/Kepler** | ★★★★ | ★★★☆ | time-domain desk gold; crowded but vast, niche cuts open |
 | **JWST deep fields** | ★★★★★ | ★★★☆ | high-z census flank (E); systematics audit, not pixel races |
-| **eROSITA DR1** | ★★★★ | ★★★ | X-ray isotropy/AGN; only half-sky public, more specialised |
+| **eROSITA DR2** | ★★★★ | ★★★★ | X-ray AGN through the Galactic plane (EXP-2026-05); only half the sky is public |
 | **GWOSC** | ★★★★ | ★★★ | open, re-analysable, but pro-saturated population work |
 | **DASCH / APPLAUSE plates** | ★★★ | ★★★★★ | century baseline, complete since 2024, barely mined systematically (EXP-2026-Z) |
 | **Rubin DP1/DP2** | ★★★★★ | ★☆ | superb but **data-rights-gated** — spectate until open |
@@ -194,14 +194,6 @@ dipole — same Copernican-principle question, different systematics. Agreement 
 
 ---
 
-## 6. Immediate next steps
+## 6. Next steps
 
-1. **Stand up the access layer** — a tiny `celestrium/` cookbook: one minimal working
-   astroquery/TAP snippet per archive (Gaia, Euclid, IRSA/WISE, MAST, DESI Data Lab,
-   HEASARC) so any future probe starts from a known-good query. Mirror the ESA-Datalabs
-   tutorial patterns.
-2. **G-Euclid** continues as the lead build ([`euclid-dr1-prep.md`](../programmes/dipole.md)):
-   σ_D forecast on a realistic DR1 footprint → measure-vs-rehearse decision.
-3. **Scope SPHEREx** as the all-sky dipole sibling — its selection-independence may matter
-   more than DR1's depth for the isotropy question. Check first-release date + catalogue form.
-4. Keep this atlas current; re-rank when DR1 / Gaia DR4 / SPHEREx land.
+They live on the [programme board](../README.md#programme-board). Re-rank §4 when a release changes what is possible.

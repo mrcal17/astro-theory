@@ -620,7 +620,8 @@ Publishing is outward-facing, so nothing is published without Leon's go.
 ## Ideas backlog (2026-11-30)
 
 - **Cross-dipole estimator.** Multiply the CatWISE-only and Quaia-only dipoles, so each catalogue's systematics
-  cancel in the cross term. One Modal run. Thread opened in w48.
+  cancel in the cross term. One Modal run. Thread opened in w48. *Weakened 2026-12-22:* Quaia also uses unWISE photometry, so the
+  systematics are not independent. NVSS × CatWISE is the better pair ([dipole.md](../programmes/dipole.md)).
 - **eROSITA 2.3–5 keV density vs Planck E(B−V).** If the hard band stays flat with dust, it gives a plane mask the
   dipole community can reuse. Feeds EXP-05.
 - **A single calibrated T CrB light curve.** Fit zero-points across ZTF, AAVSO and ASAS-SN, then use it for the dip

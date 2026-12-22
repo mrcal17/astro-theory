@@ -50,7 +50,7 @@ audits, selection-function re-analysis, living meta-analyses), not by fame.
 - **healpy** — already in use (`selfunc_*_nside64.fits`). Pixelised maps, `anafast`, masks.
 - **★ MOCpy** — Multi-Order Coverage maps: **footprint algebra** (union/intersection/area of
   survey footprints). Exactly the tool for DR1's irregular ~1900 deg² and for "where do
-  Euclid and Quaia overlap" — the mask-coupling problem in `euclid-dr1-prep.md`.
+  Euclid and Quaia overlap" — the mask-coupling problem in [`dipole.md`](../programmes/dipole.md).
 - **astropy-healpix, regions** — coordinate/region helpers; ecliptic/galactic frames for
   isotropy systematics.
 - **Aladin Lite / pyESASky** — visual footprint overlays (sanity-check masks by eye).

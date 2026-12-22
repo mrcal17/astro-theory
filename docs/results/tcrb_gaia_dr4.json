@@ -1,0 +1,58 @@
+{
+ "release": "gaiadr4",
+ "script": "scripts/novae/tcrb_gaia_dr4.py",
+ "preregistered": "2026-11-27",
+ "rv_orbit": {
+  "period": 227.5528,
+  "gamma": -28.198394265071496,
+  "gamma_err": 0.06982859601737149,
+  "K": 24.21135217336911,
+  "K_err": 0.08927891414675765,
+  "T_conj_giant": 2455825.6941463454,
+  "T_conj_err": 0.14204940063781757,
+  "jitter": 0.4856329758877554,
+  "chi2": 84.00000000000001,
+  "dof": 84,
+  "n": 87,
+  "file": "tcrb_epoch_parameters_rvs_single.ecsv",
+  "n_transits": 89,
+  "n_valid": 87,
+  "p_scan_best": 227.3,
+  "mass_function": 0.3345432003739462,
+  "phase_offset_vs_phot_min_mod_half": 0.0029694800288062595,
+  "checks": {
+   "P1_K_within_3sigma_of_23.8": false,
+   "P2_phase_offset_lt_0.05": true,
+   "P3_period_in_published_range": false
+  }
+ },
+ "photometry": {
+  "G": {
+   "n": 227,
+   "a1": 0.01881962491645677,
+   "a2": 0.12568594854060136,
+   "chi2_dof": 1036.4130542282728
+  },
+  "BP": {
+   "n": 139,
+   "a1": 0.02792102083182419,
+   "a2": 0.15357205680319422,
+   "chi2_dof": 2081.9648036490134
+  },
+  "RP": {
+   "n": 130,
+   "a1": 0.009645561199913702,
+   "a2": 0.1166951984237884,
+   "chi2_dof": 958.6498203080976
+  },
+  "checks": {
+   "P4_G_a2_in_0.05_0.20": true,
+   "P5_bluer_gt_3sigma": true
+  },
+  "bp_rp_slope_2015_2016_5": {
+   "slope_mag_per_yr": -0.376443292873677,
+   "err": 0.03682125805757828,
+   "n": 32
+  }
+ }
+}

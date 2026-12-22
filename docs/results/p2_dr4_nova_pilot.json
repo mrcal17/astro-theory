@@ -1,0 +1,949 @@
+{
+ "label": "EXPLORATORY pilot",
+ "script": "scripts/novae/dr4_unrecorded_novae.py",
+ "candidate": {
+  "source_id": "5982550798063894656",
+  "ra": 238.47354,
+  "dec": -50.54041,
+  "l": 329.97,
+  "b": 2.5,
+  "vsx_label": [
+   {
+    "name": "Gaia DR3 5982550798063894656",
+    "type": "RCB",
+    "max": "12.27 G",
+    "min": "20.65 G"
+   }
+  ],
+  "gaia": {
+   "n": 37,
+   "first": [
+    "2015-01-20",
+    12.54
+   ],
+   "last": [
+    "2017-09-16",
+    20.91
+   ],
+   "largest_rebrightening_mag": 0.16,
+   "bp_rp_first": 3.25,
+   "bp_rp_one_month_later": 2.11
+  },
+  "power_law_decline": {
+   "index": 2.93,
+   "onset": "2014-11-09",
+   "rms_mag": 0.14
+  },
+  "sun_separation_deg": {
+   "2014-10-01": 64,
+   "2014-11-01": 41,
+   "2014-11-28": 30,
+   "2014-12-20": 35,
+   "2015-01-20": 57
+  },
+  "neowise": [
+   {
+    "year": 2014.16,
+    "exposures": 12,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2014.65,
+    "exposures": 15,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2015.15,
+    "exposures": 13,
+    "detections_within_1.5arcsec": 13,
+    "W1": 8.31,
+    "W2": 7.61
+   },
+   {
+    "year": 2015.64,
+    "exposures": 28,
+    "detections_within_1.5arcsec": 28,
+    "W1": 10.7,
+    "W2": 9.92
+   },
+   {
+    "year": 2016.15,
+    "exposures": 13,
+    "detections_within_1.5arcsec": 13,
+    "W1": 11.53,
+    "W2": 10.98
+   },
+   {
+    "year": 2016.63,
+    "exposures": 14,
+    "detections_within_1.5arcsec": 4,
+    "W1": 11.95,
+    "W2": 11.77
+   },
+   {
+    "year": 2017.16,
+    "exposures": 14,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2017.61,
+    "exposures": 13,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2018.15,
+    "exposures": 12,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2018.6,
+    "exposures": 12,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2019.15,
+    "exposures": 27,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2019.6,
+    "exposures": 27,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2020.16,
+    "exposures": 15,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2020.6,
+    "exposures": 14,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2021.15,
+    "exposures": 12,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2021.6,
+    "exposures": 17,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2022.16,
+    "exposures": 13,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2022.6,
+    "exposures": 24,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2023.15,
+    "exposures": 14,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2023.6,
+    "exposures": 15,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   },
+   {
+    "year": 2024.15,
+    "exposures": 15,
+    "detections_within_1.5arcsec": 0,
+    "W1": null,
+    "W2": null
+   }
+  ],
+  "2mass_within_10arcsec": [
+   [
+    "15535355-5032271",
+    1.9,
+    14.624,
+    13.063
+   ],
+   [
+    "15535401-5032324",
+    7.8,
+    13.452,
+    12.916
+   ]
+  ],
+  "allwise_within_10arcsec": [
+   [
+    "J155354.08-503234.5",
+    10.0,
+    12.11
+   ]
+  ],
+  "known_as": "WTP 15aafrqh (NEOWISE nova candidate, Zuckerman+ 2023, MNRAS 523, 3555; SIMBAD mirror, 22 Dec 2026)",
+  "not_done": "no ground-based spectrum; no full literature search beyond SIMBAD (one paper listed)"
+ },
+ "search": {
+  "n_sources": 416,
+  "n_after_cuts": 42,
+  "counts": {
+   "known nova": 27,
+   "other known variable": 9,
+   "not in VSX": 6
+  },
+  "rows": [
+   {
+    "source_id": "359096516204337408",
+    "l": 134.89,
+    "b": -9.27,
+    "peak_G": 12.9,
+    "range": 6.03,
+    "status": "other known variable",
+    "vsx": [
+     "V0402 Per (SR:)"
+    ]
+   },
+   {
+    "source_id": "1861652994654889856",
+    "l": 70.53,
+    "b": -3.29,
+    "peak_G": 12.33,
+    "range": 6.63,
+    "status": "known nova",
+    "vsx": [
+     "V2659 Cyg (NB)"
+    ]
+   },
+   {
+    "source_id": "1863672179032608512",
+    "l": 72.61,
+    "b": -3.55,
+    "peak_G": 15.11,
+    "range": 6.49,
+    "status": "other known variable",
+    "vsx": [
+     "ASASSN-17ih (UG)"
+    ]
+   },
+   {
+    "source_id": "1993233990679992192",
+    "l": 111.62,
+    "b": -8.17,
+    "peak_G": 14.81,
+    "range": 6.79,
+    "status": "not in VSX",
+    "vsx": []
+   },
+   {
+    "source_id": "3132204754311639424",
+    "l": 204.85,
+    "b": -1.27,
+    "peak_G": 14.94,
+    "range": 6.43,
+    "status": "not in VSX",
+    "vsx": []
+   },
+   {
+    "source_id": "3136052117293836672",
+    "l": 213.79,
+    "b": 8.05,
+    "peak_G": 14.08,
+    "range": 7.1,
+    "status": "other known variable",
+    "vsx": [
+     "ZTF18acuatde (UG)"
+    ]
+   },
+   {
+    "source_id": "3342442918113299328",
+    "l": 197.33,
+    "b": -3.45,
+    "peak_G": 11.6,
+    "range": 8.31,
+    "status": "known nova",
+    "vsx": [
+     "V2860 Ori (NA+E)"
+    ]
+   },
+   {
+    "source_id": "4050978798394484480",
+    "l": 3.98,
+    "b": -4.02,
+    "peak_G": 7.53,
+    "range": 9.19,
+    "status": "known nova",
+    "vsx": [
+     "V5855 Sgr (NA)"
+    ]
+   },
+   {
+    "source_id": "4053909374691158912",
+    "l": 355.87,
+    "b": -1.87,
+    "peak_G": 12.46,
+    "range": 8.34,
+    "status": "known nova",
+    "vsx": [
+     "V1659 Sco (N)"
+    ]
+   },
+   {
+    "source_id": "4060066811592699776",
+    "l": 358.33,
+    "b": 1.47,
+    "peak_G": 13.41,
+    "range": 6.79,
+    "status": "known nova",
+    "vsx": [
+     "V3661 Oph (NA)"
+    ]
+   },
+   {
+    "source_id": "4062508586587788800",
+    "l": 2.57,
+    "b": -3.06,
+    "peak_G": 8.57,
+    "range": 10.26,
+    "status": "known nova",
+    "vsx": [
+     "V5669 Sgr (NA)"
+    ]
+   },
+   {
+    "source_id": "4063998733926154624",
+    "l": 3.82,
+    "b": -1.73,
+    "peak_G": 12.22,
+    "range": 8.45,
+    "status": "known nova",
+    "vsx": [
+     "V5853 Sgr (NA)"
+    ]
+   },
+   {
+    "source_id": "4064033918272409088",
+    "l": 3.5,
+    "b": -1.19,
+    "peak_G": 13.42,
+    "range": 7.34,
+    "status": "known nova",
+    "vsx": [
+     "V5866 Sgr (NA)"
+    ]
+   },
+   {
+    "source_id": "4064698332508537728",
+    "l": 5.8,
+    "b": -4.04,
+    "peak_G": 9.85,
+    "range": 6.06,
+    "status": "known nova",
+    "vsx": [
+     "V5667 Sgr (NA)"
+    ]
+   },
+   {
+    "source_id": "4068178836628794752",
+    "l": 2.69,
+    "b": 3.2,
+    "peak_G": 12.16,
+    "range": 8.41,
+    "status": "known nova",
+    "vsx": [
+     "V3662 Oph (NA)"
+    ]
+   },
+   {
+    "source_id": "4104113281834828544",
+    "l": 17.97,
+    "b": -2.22,
+    "peak_G": 9.22,
+    "range": 10.11,
+    "status": "known nova",
+    "vsx": [
+     "V0612 Sct (NB)"
+    ]
+   },
+   {
+    "source_id": "4104124861068980352",
+    "l": 17.53,
+    "b": -1.8,
+    "peak_G": 12.14,
+    "range": 9.06,
+    "status": "known nova",
+    "vsx": [
+     "V0613 Sct (NA)"
+    ]
+   },
+   {
+    "source_id": "4107611274999078656",
+    "l": 356.55,
+    "b": 5.79,
+    "peak_G": 12.38,
+    "range": 7.62,
+    "status": "other known variable",
+    "vsx": [
+     "NSV 21190 (RCB)"
+    ]
+   },
+   {
+    "source_id": "4110373660417720192",
+    "l": 2.78,
+    "b": 4.59,
+    "peak_G": 11.79,
+    "range": 8.54,
+    "status": "known nova",
+    "vsx": [
+     "V2949 Oph (NA:)"
+    ]
+   },
+   {
+    "source_id": "4118163700416710912",
+    "l": 6.49,
+    "b": 4.83,
+    "peak_G": 9.1,
+    "range": 8.17,
+    "status": "known nova",
+    "vsx": [
+     "V3666 Oph (NA)"
+    ]
+   },
+   {
+    "source_id": "4122623903580674432",
+    "l": 6.64,
+    "b": 8.58,
+    "peak_G": 9.62,
+    "range": 9.99,
+    "status": "known nova",
+    "vsx": [
+     "V2944 Oph (N)"
+    ]
+   },
+   {
+    "source_id": "4284027022199703680",
+    "l": 36.79,
+    "b": 5.06,
+    "peak_G": 13.97,
+    "range": 6.16,
+    "status": "not in VSX",
+    "vsx": []
+   },
+   {
+    "source_id": "4304221992764311680",
+    "l": 52.24,
+    "b": -9.08,
+    "peak_G": 13.22,
+    "range": 6.39,
+    "status": "not in VSX",
+    "vsx": []
+   },
+   {
+    "source_id": "4320782321507774848",
+    "l": 49.84,
+    "b": 0.32,
+    "peak_G": 12.49,
+    "range": 8.22,
+    "status": "known nova",
+    "vsx": [
+     "V1831 Aql (NA)"
+    ]
+   },
+   {
+    "source_id": "5240511875294608896",
+    "l": 293.04,
+    "b": -3.57,
+    "peak_G": 14.43,
+    "range": 6.2,
+    "status": "known nova",
+    "vsx": [
+     "V0919 Car (NA)"
+    ]
+   },
+   {
+    "source_id": "5254540166247947136",
+    "l": 286.58,
+    "b": -1.09,
+    "peak_G": 5.59,
+    "range": 14.18,
+    "status": "known nova",
+    "vsx": [
+     "V0906 Car (NA)"
+    ]
+   },
+   {
+    "source_id": "5328722978790921728",
+    "l": 267.2,
+    "b": -2.32,
+    "peak_G": 8.86,
+    "range": 6.97,
+    "status": "known nova",
+    "vsx": [
+     "V0549 Vel (NA)"
+    ]
+   },
+   {
+    "source_id": "5590036588728494336",
+    "l": 247.64,
+    "b": -9.15,
+    "peak_G": 15.4,
+    "range": 6.37,
+    "status": "not in VSX",
+    "vsx": []
+   },
+   {
+    "source_id": "5602385684852476928",
+    "l": 242.43,
+    "b": 1.3,
+    "peak_G": 13.18,
+    "range": 7.3,
+    "status": "other known variable",
+    "vsx": [
+     "Gaia DR3 5602385684867557504 (DSCT|GDOR|SXPHE)"
+    ]
+   },
+   {
+    "source_id": "5700759574312879232",
+    "l": 241.44,
+    "b": 5.95,
+    "peak_G": 16.52,
+    "range": 6.11,
+    "status": "not in VSX",
+    "vsx": []
+   },
+   {
+    "source_id": "5707277685393948544",
+    "l": 241.04,
+    "b": 8.89,
+    "peak_G": 13.14,
+    "range": 6.67,
+    "status": "other known variable",
+    "vsx": [
+     "Gaia DR3 5707277685392605056 (DSCT|GDOR|SXPHE)"
+    ]
+   },
+   {
+    "source_id": "5850635756690298240",
+    "l": 308.85,
+    "b": -5.26,
+    "peak_G": 6.47,
+    "range": 10.91,
+    "status": "known nova",
+    "vsx": [
+     "FM Cir (NA)"
+    ]
+   },
+   {
+    "source_id": "5853902886759238912",
+    "l": 311.38,
+    "b": -1.6,
+    "peak_G": 14.24,
+    "range": 6.68,
+    "status": "known nova",
+    "vsx": [
+     "V1404 Cen (NA)"
+    ]
+   },
+   {
+    "source_id": "5854299879169211136",
+    "l": 314.16,
+    "b": -1.32,
+    "peak_G": 13.67,
+    "range": 6.22,
+    "status": "other known variable",
+    "vsx": [
+     "Gaia DR3 5854299879160448768 (ROT)"
+    ]
+   },
+   {
+    "source_id": "5865168929682606976",
+    "l": 306.19,
+    "b": -1.02,
+    "peak_G": 10.27,
+    "range": 8.71,
+    "status": "known nova",
+    "vsx": [
+     "V1405 Cen (NB)"
+    ]
+   },
+   {
+    "source_id": "5885958839028125440",
+    "l": 326.89,
+    "b": 1.62,
+    "peak_G": 11.48,
+    "range": 8.64,
+    "status": "known nova",
+    "vsx": [
+     "V0555 Nor (NA)"
+    ]
+   },
+   {
+    "source_id": "5961004699533611136",
+    "l": 350.53,
+    "b": -4.23,
+    "peak_G": 13.95,
+    "range": 7.18,
+    "status": "other known variable",
+    "vsx": [
+     "Gaia DR3 5961004695193588480 (L)",
+     "OGLE-BLG-LPV-245418 (M)"
+    ]
+   },
+   {
+    "source_id": "5964265060700761344",
+    "l": 340.44,
+    "b": -0.06,
+    "peak_G": 10.27,
+    "range": 8.3,
+    "status": "known nova",
+    "vsx": [
+     "V1662 Sco (NA)"
+    ]
+   },
+   {
+    "source_id": "5979607749092454144",
+    "l": 354.13,
+    "b": 3.24,
+    "peak_G": 12.03,
+    "range": 8.13,
+    "status": "known nova",
+    "vsx": [
+     "V1661 Sco (NA)"
+    ]
+   },
+   {
+    "source_id": "5982550798063894656",
+    "l": 329.97,
+    "b": 2.5,
+    "peak_G": 12.37,
+    "range": 8.53,
+    "status": "other known variable",
+    "vsx": [
+     "Gaia DR3 5982550798063894656 (RCB)"
+    ]
+   },
+   {
+    "source_id": "5986986880825986048",
+    "l": 329.74,
+    "b": 6.23,
+    "peak_G": 11.16,
+    "range": 6.06,
+    "status": "known nova",
+    "vsx": [
+     "V0408 Lup (NA)"
+    ]
+   },
+   {
+    "source_id": "5999691737669323264",
+    "l": 330.09,
+    "b": 9.57,
+    "peak_G": 13.55,
+    "range": 7.5,
+    "status": "known nova",
+    "vsx": [
+     "V0407 Lup (NA)"
+    ]
+   }
+  ]
+ },
+ "halpha_epoch_rp": {
+  "columns": [
+   "year",
+   "line_over_continuum",
+   "S/N",
+   "centroid (H-alpha = 15.76)"
+  ],
+  "candidate": [
+   [
+    2015.053,
+    0.22,
+    35,
+    15.39
+   ],
+   [
+    2015.053,
+    0.15,
+    27,
+    15.49
+   ],
+   [
+    2015.154,
+    6.04,
+    237,
+    15.5
+   ],
+   [
+    2015.252,
+    3.42,
+    118,
+    15.39
+   ],
+   [
+    2015.253,
+    3.39,
+    116,
+    15.69
+   ],
+   [
+    2015.253,
+    3.26,
+    109,
+    15.72
+   ],
+   [
+    2015.295,
+    2.45,
+    94,
+    15.33
+   ],
+   [
+    2015.295,
+    3.4,
+    112,
+    15.52
+   ],
+   [
+    2015.296,
+    2.83,
+    101,
+    15.38
+   ],
+   [
+    2015.296,
+    2.93,
+    106,
+    15.24
+   ],
+   [
+    2015.508,
+    2.95,
+    56,
+    15.46
+   ],
+   [
+    2015.508,
+    3.07,
+    59,
+    15.47
+   ],
+   [
+    2015.509,
+    2.32,
+    51,
+    15.7
+   ],
+   [
+    2015.509,
+    3.17,
+    58,
+    15.6
+   ],
+   [
+    2015.51,
+    2.53,
+    52,
+    15.64
+   ],
+   [
+    2015.536,
+    1.97,
+    39,
+    15.33
+   ],
+   [
+    2015.536,
+    2.09,
+    45,
+    15.71
+   ],
+   [
+    2015.536,
+    2.08,
+    41,
+    15.6
+   ],
+   [
+    2015.537,
+    2.03,
+    44,
+    15.5
+   ],
+   [
+    2015.537,
+    2.93,
+    50,
+    15.46
+   ],
+   [
+    2015.649,
+    2.55,
+    40,
+    15.59
+   ],
+   [
+    2015.649,
+    2.23,
+    37,
+    15.7
+   ],
+   [
+    2015.749,
+    1.88,
+    31,
+    15.68
+   ],
+   [
+    2015.75,
+    2.27,
+    35,
+    15.51
+   ],
+   [
+    2015.789,
+    1.46,
+    25,
+    15.62
+   ],
+   [
+    2016.045,
+    2.68,
+    15,
+    15.68
+   ],
+   [
+    2016.046,
+    3.25,
+    21,
+    15.45
+   ],
+   [
+    2016.092,
+    2.04,
+    16,
+    15.36
+   ],
+   [
+    2016.092,
+    2.17,
+    14,
+    15.76
+   ],
+   [
+    2016.183,
+    2.0,
+    9,
+    15.83
+   ],
+   [
+    2016.53,
+    2.69,
+    7,
+    15.18
+   ],
+   [
+    2016.531,
+    4.29,
+    7,
+    15.65
+   ]
+  ],
+  "V919 Car": [
+   [
+    2014.647,
+    4.32,
+    153,
+    15.46
+   ],
+   [
+    2014.648,
+    3.42,
+    150,
+    15.3
+   ],
+   [
+    2014.861,
+    3.6,
+    39,
+    15.68
+   ],
+   [
+    2014.905,
+    4.37,
+    40,
+    15.65
+   ],
+   [
+    2015.008,
+    2.3,
+    24,
+    15.77
+   ],
+   [
+    2015.079,
+    5.73,
+    25,
+    15.51
+   ],
+   [
+    2015.079,
+    4.79,
+    19,
+    15.8
+   ],
+   [
+    2015.163,
+    1.41,
+    15,
+    15.79
+   ],
+   [
+    2015.344,
+    11.82,
+    14,
+    15.58
+   ],
+   [
+    2015.344,
+    5.47,
+    10,
+    15.57
+   ],
+   [
+    2015.625,
+    5.94,
+    8,
+    15.76
+   ]
+  ]
+ }
+}

@@ -3,6 +3,7 @@
 **Program**: Celestrium Astrophysical Intelligence Engine  
 **Affiliation**: Celestrium Research Wing / sub-surface  
 **Date**: September 2026  
+**Read this first (22 December 2026)**: written before the audit of 14 October. Several claims below rest on results since withdrawn or marked synthetic. The [ledger](../ledger.md) decides what may be cited.  
 **Status**: Active Research & Manuscript Preparation  
 
 ---

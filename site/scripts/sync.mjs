@@ -47,7 +47,7 @@ const TEX = [
 const plain = (s) => {
   let t = s.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '').replace(/`/g, '').replace(/\*/g, '');
   t = t.replace(/\$([^$]*)\$/g, (_, m) => TEX.reduce((acc, [re, rep]) => acc.replace(re, rep), m));
-  return t.replace(/\s+/g, ' ').trim();
+  return t.replace(/\\\|/g, '|').replace(/\s+/g, ' ').trim();
 };
 
 // ------------------------------------------------------------------ ledger
@@ -88,7 +88,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'docs', 'programmes')).filter((x)
   const status = (md.match(/^\*\*Status\*\*:\s*(.+)$/m) || [, ''])[1];
   const ledgerLine = (md.match(/^\*\*Ledger\*\*:\s*(.+)$/m) || [, ''])[1];
   const ids = [];
-  const m = ledgerLine.match(/EXP-2026-([A-Z0-9]+)((?:,\s*[A-Z0-9]{1,2}\b)*)/);
+  const m = ledgerLine.match(/EXP-2026-([A-Z0-9]+)((?:,\s*[A-Z0-9]{1,2}[a-z]?\b)*)/);
   if (m) {
     ids.push(m[1]);
     for (const x of m[2].split(',').map((s) => s.trim()).filter(Boolean)) ids.push(x);

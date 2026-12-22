@@ -1,6 +1,6 @@
 # P5 · Particles and the dark sector (open collider and indirect-detection data)
 
-**Status**: opened 2026-11-27. First stream is live (CMS 2012 dimuons); dark-sector threads are planned · **Code**: [`celestrium/particles/`](../../celestrium/particles/) · [`scripts/particles/`](../../scripts/particles/)
+**Status**: active since 27 November 2026; threads reviewed 22 December. CMS dimuon scan done (no resonance); the LZ event is next, because its data are now public · **Code**: [`celestrium/particles/`](../../celestrium/particles/) · [`scripts/particles/`](../../scripts/particles/)
 **Ledger**: EXP-2026-06
 
 ## Question
@@ -31,21 +31,25 @@ Data: [CERN Open Data record 12341](https://opendata.cern.ch/record/12341), 61.5
 events, not σ×B, and the mass scale is raw reconstruction. The CMS 28 GeV hint (JHEP 11 (2018) 161) used b-jet + forward-jet
 categories. This inclusive scan can show only whether something there is visible without those cuts. It cannot test the hint.
 
-## Dark-sector threads (from the 2026-11-27 sweep)
+## Dark-sector threads (reviewed 22 December 2026)
 
-| Thread | Claim / status | Public data? | What we could do |
-|---|---|---|---|
-| **D1 · Fermi 20 GeV halo** | Totani 2025 (JCAP 11 (2025) 080, arXiv:2507.07209): a halo-like excess in Fermi-LAT diffuse emission peaking near 20 GeV (\|l\| ≤ 60°, 10° ≤ \|b\| ≤ 60°), fit by m_χ ≈ 0.5–0.8 TeV b b̄ at ⟨σv⟩ ≈ (5–8)×10⁻²⁵ cm³ s⁻¹ (above dwarf limits and the thermal relic value). Linked to LZ230616 (Le-Yaouanc & Richard, arXiv:2609.15413). **Already stress-tested**: Abazajian, Li & Macias (arXiv:2610.23713, Oct 2026) reproduce it and run 281 diffuse models plus several bubble and Loop I templates. The NFW-correlated residual survives (1–18σ) but its amplitude and spectrum depend strongly on the foreground. Simulations show mismodelling can fake it, and no foreground gives one NFW normalisation across the sky. That weakens the common origin with LZ. | Yes: Fermi-LAT photons (FSSC). | **Don't duplicate the foreground grid.** The open angle is a test that is independent of the foregrounds: dark-matter annihilation traces the halo, and diffuse mismodelling traces gas and cosmic rays. So cross-correlate the 10–50 GeV residual with an independent dark-matter tracer, such as a stellar-halo or Gaia-DR4 kinematics-derived density, or check its north–south and east–west symmetry. Novelty check before building. |
-| **D2 · LZ230616** | One nuclear-recoil-like event at 248 ± 23 ± 23 keV (event 16 Jun 2023), 2.6σ global, in LZ's extended-energy EFT search (announced 1 Sep 2026). "We are not claiming to have seen dark matter." | No (collaboration data). | Watch XENONnT / PandaX-4T extended-window results; reinterpret if HEPData tables appear. Calendar `lz230616-followup`. |
-| **D3 · Terrestrial-field dark photons** | Taruya, Nishizawa, Himemoto, Nomura (PTEP 2026; PRD 113): Earth–ionosphere cavity search, Eskdalemuir 2012–22. Axion limits; "several" unexplained dark-photon candidates. | Partly. INTERMAGNET 1 Hz data is too slow for an 8 Hz resonance; the induction-coil data has to be requested. | Low priority until the candidate frequencies are published. Then test them against an independent magnetometer network (multi-station coherence is the test). |
-| **D4 · UHECR dipole × cosmic dipole** | Auger's > 8 EeV arrival-direction dipole (6.9σ, Science 2017 and updates) points about 67° from the CMB dipole, toward (l, b) ≈ (233°, −13°). | Yes: Auger open data (10% of events, plus summary maps). | A cross-programme check with P1: is the Auger dipole direction consistent with the large-scale-structure expectation, given the magnetic deflection priors? Mainly a literature thread. |
+| Thread | Where it stands | Verdict |
+|---|---|---|
+| **D2 · LZ230616** | One nuclear-recoil-like event at 248 ± 23 ± 23 keV, 2.6σ global (LZ, announced 1 Sep 2026). **The data are public**: events and per-operator limits on [HEPData](https://www.hepdata.net/record/ins3199115) (doi 10.17182/hepdata.182472.v1). A November version of this page said they were not. XENONnT's inelastic search is consistent with background (arXiv:2608.15149). One paper claims LZ's published efficiency curve is wrong and moves the best fit to 230 keV (arXiv:2612.25030). Solar capture excludes the endothermic higgsino reading (arXiv:2609.02775). | **Next up.** See the plan below |
+| **D1 · Fermi 20 GeV halo** | Totani's halo-like excess (arXiv:2507.07209) is real but follows the Fermi bubbles, not dark matter (Foster, arXiv:2612.15648; Foster & Cholis, arXiv:2610.10695). With other bubble templates it cannot be told from foreground error (arXiv:2607.08552). Abazajian+ (arXiv:2610.23713) had already run 281 foreground models. | **Parked.** Our idea, a correlation with a stellar halo tracer, was meant to separate halo from foreground. The bubbles now explain the signal, so there is little left to separate. Reopens if an excess survives outside the bubbles |
+| **D3 · Terrestrial dark photons** | Earth–ionosphere cavity search at Eskdalemuir. The search paper's abstract reports only limits (arXiv:2509.15783); we could not verify the "several candidates" we quoted in November. | **Parked** until candidate frequencies are published |
+| **D4 · Cosmic-ray dipole and P1** | Auger's Phase I data show a dipole at 8–16 EeV and an overdensity near Centaurus above 32 EeV (arXiv:2611.14233). | **Merged into P1** as a literature note. The deflections are too uncertain to test the quasar dipole |
+
+### Plan for D2: does one event at 248 keV survive an honest prior? (proposed, no experiment number yet)
+
+Take LZ's public event list and operator limits, and ask what recoil energies a single-event excess should have come from under each published operator. Then compare the best-fit energy with and without the disputed efficiency curve. **Gate:** reproduce LZ's published limit for at least three operators to 20 % before saying anything new. **Kill:** stop if the reproduction fails, which is likely, because the acceptance in the high-energy sideband is not public (arXiv:2609.04175). Cost $0. This is a reinterpretation of someone else's result and can only narrow the possibilities.
 
 ## Other open-data streams worth opening
 
-- **HEPData**: published likelihoods and tables for reinterpretation (e.g. dark-photon and ALP limits combined across experiments). Cheap, high-leverage, no detector simulation needed.
-- **CMS 2016 NanoAOD** (Run 2, 13 TeV): the same dimuon machinery at higher energy. Also Higgs → 4ℓ as a showcase.
-- **ATLAS 13 TeV open data** (PHYSLITE, 2024/25): a cross-experiment check of anything seen in CMS.
-- **IceCube 10-year point-source release**: neutrino–source correlations with our catalogues (T CrB as a nova-shock neutrino target, AAS Nova 2026-11-17).
+- **HEPData**: published likelihoods and tables. D2 is the first use.
+- **IceCube IceTracks-DR2** (14 years of tracks, released 21 May 2026; it replaces the 10-year set): neutrinos from novae in our catalogues. It ends in 2022, so it covers RS Oph's 2021 eruption but not T CrB's.
+- **CMS 2016 NanoAOD** (Run 2, 13 TeV): the same dimuon code at higher energy; Higgs → 4ℓ as a showcase.
+- **ATLAS 13 TeV open data** (PHYSLITE): a cross-experiment check of anything seen in CMS.
 
 ## Scope: the CMS 28 GeV hint with open data (2026-11-27)
 
@@ -58,6 +62,7 @@ categories. This inclusive scan can show only whether something there is visible
 
 ## Rerun / next queue
 
-1. EXP-2026-06 toys on Modal (look-elsewhere-corrected global p); then extend the scan below the Υ (5–8.5 GeV) and above the Z.
-2. D1: novelty check (ADS) on a foreground-independent test of the halo residual (correlation with an independent dark-matter tracer; hemisphere symmetry). Build only if nobody has done it; Abazajian+ 2026 already covers the foreground grid.
-3. HEPData reinterpretation harness (one likelihood loader, one limit plotter).
+1. **D2 on HEPData**: reproduce LZ's limits for three operators, then decide.
+2. **A neutrino recipe ready for T CrB**: a script that counts tracks in a cone around a star in any time window, with an off-time background. Test it on RS Oph's August 2021 eruption in IceTracks-DR2. When T CrB erupts, only IceCube's public alerts will be available at first, so fix now what we would conclude from zero, one or two alerts.
+3. Dropped: extending the EXP-06 scan to 5–8.5 GeV. CMS has covered 4.00–7.95 GeV with 175 fb⁻¹ and sees nothing (CMS-PAS-EXO-25-019), fifteen times our luminosity.
+4. Done: look-elsewhere toys for EXP-06 (27 November, p_global = 0.63).

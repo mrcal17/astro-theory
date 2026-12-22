@@ -2,7 +2,7 @@
 
 | Where | What | Kind |
 |---|---|---|
-| [`ledger.md`](./ledger.md) | Every experiment (EXP-2026-A…Y, 01–05) with data, artifacts, findings and the 2026-10-14 audit status | **source of truth** |
+| [`ledger.md`](./ledger.md) | Every experiment (EXP-2026-A…Z, 01–11) with data, artifacts, findings and the 2026-10-14 audit status | **source of truth** |
 | [`programmes/`](./programmes/) | One page per research programme: question, what stands, rerun queue | living |
 | ↳ [`dipole.md`](./programmes/dipole.md) | P1 cosmic dipole / Euclid DR1 | |
 | ↳ [`novae.md`](./programmes/novae.md) | P2 accreting white dwarfs & recurrent novae (T CrB) | |
@@ -25,8 +25,8 @@ the programme page holds the detail, the ledger holds the results.
 
 | Programme | State | What stands | Next step | Next date |
 |---|---|---|---|---|
-| **P1** [Cosmic dipole](./programmes/dipole.md) | active | CatWISE and Quaia with clustering-aware errors (EXP-2026-07); Euclid DR1-Foundation forecast on the real footprint: 1.6σ with mocks, a dress rehearsal | Zone of Avoidance test (EXP-2026-05); joint CatWISE–Quaia fit | ZoA data 7 Dec, result 14 Dec 2026; full Euclid DR1 mid-2027 |
-| **P2** [Recurrent novae](./programmes/novae.md) | active | T CrB light-curve and ephemeris work (EXP-2026-Y); V347 Nor 1943 nova candidate (EXP-2026-Z, gated) | Score the pre-registered Gaia DR4 tests (P1–P3 blind, P4 astrometric wobble); symbiotic census | DR4 2 Dec 2026; T CrB ellipsoidal minimum 28 Dec; 1946-analogue window from May 2027 |
-| **P3** [Triage engines](./programmes/transients.md) | rebuild | Ten live archive pipelines (EXP-G); reusable calibration machinery. All earlier engine results synthetic or withdrawn | A real labelled benchmark (Gaia DR3 + SDSS/DESI classes) | none set |
-| **P4** [Theory threads](./programmes/theory.md) | exploring | Idea ledger T1–T6; nothing graduated yet | T3 (SBI for the Euclid dipole) is the thread closest to P1 | none set |
-| **P5** [Particles & dark sector](./programmes/particles.md) | opened 2026-11-27 | CMS 2012 dimuon spectrum and narrow-resonance scan on 61.5M events (EXP-2026-06, 27 Nov) | Look-elsewhere toys on Modal; extend the scan range | LZ230616 review March 2027 |
+| **P1** [Cosmic dipole](./programmes/dipole.md) | active | CatWISE and Quaia with clustering-aware errors (EXP-2026-07): CatWISE excess 4.0σ, Quaia consistent with kinematic at \|b\| > 40°. Hard X-rays find clean AGN in the plane but not a uniform sample (EXP-2026-05) | **EXP-2026-07b**: selection templates and clustering in one fit | Full Euclid DR1, about 16 June 2027 |
+| **P2** [Recurrent novae](./programmes/novae.md) | active | T CrB's orbit seen in Gaia DR4 astrometry (EXP-2026-Y: two predictions held, two refuted as written); V347 Nor 1943 nova candidate (EXP-2026-Z); a missed nova of 2014–15, WTP 15aafrqh, confirmed by Gaia's own spectra (EXP-2026-09 pilot) | **EXP-2026-09**: how many missed novae did Gaia confirm by accident? Then EXP-2026-10 (black holes on plates) and the re-scoped EXP-2026-08 | T CrB optical fade 28 Dec; eruption windows from late Feb 2027 |
+| **P3** [Triage engines](./programmes/transients.md) | rebuild | Ten live archive pipelines (EXP-G); reusable calibration machinery. All earlier engine results synthetic or withdrawn | **EXP-2026-11**: does vacuity earn its place? On 10,550 real labelled ZTF light curves | none set |
+| **P4** [Theory threads](./programmes/theory.md) | exploring | T7 pilot reproduces DESI and traces the dark-energy hint to one distance bin. T3 and T4 merged into P1, T5 parked, T6 on watch | **T7** predictions 1–3 on public CMB data | DESI DR2 spectra, first half of 2027 |
+| **P5** [Particles & dark sector](./programmes/particles.md) | active | CMS 2012 dimuon scan on 61.5M events: no narrow resonance, p_global = 0.63 (EXP-2026-06) | LZ230616 from its public HEPData tables; a neutrino recipe ready before T CrB erupts | LZ230616 review March 2027 |

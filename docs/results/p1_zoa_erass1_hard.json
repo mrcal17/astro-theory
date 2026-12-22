@@ -1,0 +1,338 @@
+{
+ "experiment": "EXP-2026-05 hard-band arm",
+ "sample": "erass1hard (Merloni+2024), 2.3-5 keV",
+ "n_selected": 4879,
+ "rules": {
+  "colour": 0.5,
+  "W1_max": 15.0,
+  "shifts": 8,
+  "control_abs_b": [
+   40,
+   60
+  ]
+ },
+ "bins": [
+  {
+   "abs_b": [
+    0,
+    5
+   ],
+   "area_deg2": 1802.4,
+   "n_xray": 545,
+   "n_agn_raw": 121,
+   "false_expected": 5.4,
+   "false_fraction": [
+    0.044,
+    0.014
+   ],
+   "median_hard_exposure_s": 106.1,
+   "xray_per_deg2": [
+    0.3024,
+    0.0294
+   ],
+   "xray_ratio_to_control": [
+    1.4556,
+    0.1657
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    1.4883,
+    0.1597
+   ],
+   "agn_per_deg2": [
+    0.0642,
+    0.0081
+   ],
+   "agn_ratio_to_control": [
+    0.5465,
+    0.0774
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    0.5457,
+    0.0671
+   ]
+  },
+  {
+   "abs_b": [
+    5,
+    10
+   ],
+   "area_deg2": 1781.9,
+   "n_xray": 483,
+   "n_agn_raw": 172,
+   "false_expected": 0.1,
+   "false_fraction": [
+    0.001,
+    0.001
+   ],
+   "median_hard_exposure_s": 117.0,
+   "xray_per_deg2": [
+    0.2711,
+    0.02
+   ],
+   "xray_ratio_to_control": [
+    1.3049,
+    0.1241
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    1.2502,
+    0.1091
+   ],
+   "agn_per_deg2": [
+    0.0965,
+    0.0104
+   ],
+   "agn_ratio_to_control": [
+    0.8217,
+    0.102
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    0.7609,
+    0.0871
+   ]
+  },
+  {
+   "abs_b": [
+    10,
+    15
+   ],
+   "area_deg2": 1755.3,
+   "n_xray": 437,
+   "n_agn_raw": 205,
+   "false_expected": 0.4,
+   "false_fraction": [
+    0.002,
+    0.001
+   ],
+   "median_hard_exposure_s": 105.3,
+   "xray_per_deg2": [
+    0.249,
+    0.0201
+   ],
+   "xray_ratio_to_control": [
+    1.1985,
+    0.1184
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    1.1286,
+    0.0943
+   ],
+   "agn_per_deg2": [
+    0.1166,
+    0.011
+   ],
+   "agn_ratio_to_control": [
+    0.993,
+    0.1159
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    0.8996,
+    0.0868
+   ]
+  },
+  {
+   "abs_b": [
+    15,
+    20
+   ],
+   "area_deg2": 1718.5,
+   "n_xray": 427,
+   "n_agn_raw": 196,
+   "false_expected": 0.5,
+   "false_fraction": [
+    0.003,
+    0.002
+   ],
+   "median_hard_exposure_s": 127.0,
+   "xray_per_deg2": [
+    0.2485,
+    0.0225
+   ],
+   "xray_ratio_to_control": [
+    1.1961,
+    0.1319
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    1.1107,
+    0.1024
+   ],
+   "agn_per_deg2": [
+    0.1138,
+    0.0121
+   ],
+   "agn_ratio_to_control": [
+    0.9691,
+    0.1225
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    0.8631,
+    0.0854
+   ]
+  },
+  {
+   "abs_b": [
+    20,
+    30
+   ],
+   "area_deg2": 3248.4,
+   "n_xray": 907,
+   "n_agn_raw": 494,
+   "false_expected": 0.2,
+   "false_fraction": [
+    0.001,
+    0.0
+   ],
+   "median_hard_exposure_s": 133.2,
+   "xray_per_deg2": [
+    0.2792,
+    0.0376
+   ],
+   "xray_ratio_to_control": [
+    1.3441,
+    0.2088
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    1.2413,
+    0.1243
+   ],
+   "agn_per_deg2": [
+    0.152,
+    0.0203
+   ],
+   "agn_ratio_to_control": [
+    1.2948,
+    0.2081
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    1.143,
+    0.1155
+   ]
+  },
+  {
+   "abs_b": [
+    30,
+    40
+   ],
+   "area_deg2": 2877.9,
+   "n_xray": 697,
+   "n_agn_raw": 418,
+   "false_expected": 0.1,
+   "false_fraction": [
+    0.0,
+    0.0
+   ],
+   "median_hard_exposure_s": 137.3,
+   "xray_per_deg2": [
+    0.2422,
+    0.0332
+   ],
+   "xray_ratio_to_control": [
+    1.1659,
+    0.1702
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    1.0992,
+    0.0719
+   ],
+   "agn_per_deg2": [
+    0.1452,
+    0.0218
+   ],
+   "agn_ratio_to_control": [
+    1.2369,
+    0.1998
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    1.1137,
+    0.0808
+   ]
+  },
+  {
+   "abs_b": [
+    40,
+    60
+   ],
+   "area_deg2": 4573.3,
+   "n_xray": 950,
+   "n_agn_raw": 537,
+   "false_expected": 0.1,
+   "false_fraction": [
+    0.0,
+    0.0
+   ],
+   "median_hard_exposure_s": 124.9,
+   "xray_per_deg2": [
+    0.2077,
+    0.0123
+   ],
+   "xray_ratio_to_control": [
+    1.0,
+    0.0
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    0.9792,
+    0.0488
+   ],
+   "agn_per_deg2": [
+    0.1174,
+    0.0079
+   ],
+   "agn_ratio_to_control": [
+    1.0,
+    0.0
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    0.9468,
+    0.0533
+   ]
+  },
+  {
+   "abs_b": [
+    60,
+    90
+   ],
+   "area_deg2": 2762.2,
+   "n_xray": 433,
+   "n_agn_raw": 260,
+   "false_expected": 0.1,
+   "false_fraction": [
+    0.0,
+    0.0
+   ],
+   "median_hard_exposure_s": 101.6,
+   "xray_per_deg2": [
+    0.1568,
+    0.0095
+   ],
+   "xray_ratio_to_control": [
+    0.7546,
+    0.0606
+   ],
+   "xray_ratio_to_ecliptic_model": [
+    0.9101,
+    0.0479
+   ],
+   "agn_per_deg2": [
+    0.0941,
+    0.0075
+   ],
+   "agn_ratio_to_control": [
+    0.8014,
+    0.0848
+   ],
+   "agn_ratio_to_ecliptic_model": [
+    0.9543,
+    0.0588
+   ]
+  }
+ ],
+ "Z1_false_fraction_absb_lt_10": 0.019,
+ "Z1_pass": true,
+ "Z2_bins_within_10pct_of_ecliptic_model_abs_b_from": [
+  40,
+  60
+ ],
+ "Z3_spearman_rho": 0.188,
+ "Z3_p": 0.02214712126284218,
+ "Z3_n_patches": 148,
+ "Z3_pass": false
+}
